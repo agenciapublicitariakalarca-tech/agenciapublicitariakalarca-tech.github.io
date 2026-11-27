@@ -68,7 +68,7 @@ SERVICIOS = [
              ("Lo dejamos completo", "Categoría, horario, fotos, descripción y botón de WhatsApp."),
              ("Te guiamos en la verificación", "Google le pide al dueño un video o un código; te acompañamos por videollamada.")],
    "incluye": ["Perfil creado o reclamado", "Fotos, horario y descripción", "Botón de llamada y WhatsApp", "Guía para pedir reseñas"],
-   "ejemplos": [], "visual": "maps", "entrega": "2 a 3 días más la verificación de Google"},
+   "ejemplos": [("Panadería El Trigal", "Toca «Antes» y «Después» para ver la diferencia.", "perfil-maps")], "visual": "maps", "entrega": "2 a 3 días más la verificación de Google"},
   {"slug": "whatsapp-business", "nombre": "WhatsApp Business bien montado",
    "gancho": "Catálogo, mensaje de bienvenida y respuestas rápidas: que tu WhatsApp venda solo.",
    "para": ["Quien vende por WhatsApp", "Emprendimientos que empiezan", "Negocios que escriben lo mismo todo el día", "Quien atiende desde el celular"],
@@ -76,7 +76,7 @@ SERVICIOS = [
              ("Lo configuramos contigo", "Por videollamada o con una guía paso a paso."),
              ("Te enseñamos a usarlo", "Etiquetas, respuestas rápidas y catálogo.")],
    "incluye": ["Perfil de empresa con horario y dirección", "Catálogo con fotos y precios", "Mensajes de bienvenida y ausencia", "Respuestas rápidas"],
-   "ejemplos": [], "visual": "whatsapp", "entrega": "1 día"},
+   "ejemplos": [("Lucía Accesorios", "Perfil, catálogo, bienvenida automática y respuestas rápidas.", "whatsapp-business")], "visual": "whatsapp", "entrega": "1 día"},
   {"slug": "diseno-3d", "nombre": "Diseño e impresión 3D",
    "gancho": "La pieza que ya no se consigue: la diseñamos, la imprimimos y te la enviamos.",
    "para": ["Repuestos de electrodomésticos", "Perillas, tapas, clips y soportes", "Prototipos y piezas a medida", "Llaveros, letreros y regalos con logo"],
@@ -84,7 +84,7 @@ SERVICIOS = [
              ("La diseñamos y te cotizamos", "Elegimos el material según el uso: PLA, PETG o ABS."),
              ("La imprimimos y la enviamos", "A cualquier ciudad de Colombia.")],
    "incluye": ["Diseño a partir de la pieza rota o de fotos", "Material según el uso", "Prueba de medidas", "Envío a toda Colombia"],
-   "ejemplos": [], "visual": "ficha3d", "entrega": "2 a 4 días más el envío"},
+   "ejemplos": [("Taller 3D", "Piezas reales que hemos diseñado y formulario para cotizar.", "taller-3d")], "visual": "ficha3d", "entrega": "2 a 4 días más el envío"},
 ]
 
 VISUALES = {
