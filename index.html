@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kalarca</title>
-<meta name="description" content="Agencia publicitaria del Tolima: páginas, bots de WhatsApp, menús QR, páginas de enlaces, Google Maps y diseño 3D para negocios de toda Colombia.">
+<meta name="description" content="Agencia publicitaria para toda Colombia: páginas, bots de WhatsApp, menús QR, páginas de enlaces, Google Maps y diseño 3D para negocios de toda Colombia.">
 <meta property="og:title" content="Kalarca · Agencia publicitaria">
-<meta property="og:description" content="Tecnología para que tu negocio venda más. Del Tolima para toda Colombia.">
+<meta property="og:description" content="Tecnología para que tu negocio venda más, en cualquier ciudad de Colombia.">
 <link rel="icon" href="kalarca.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,11 +99,11 @@
     </div>
   </header>
 
-  <div class="coord" aria-label="Desde dónde trabajamos">
-    <span>4°39′ N · 75°19′ O</span><span>Cordillera Central · Tolima</span><span>Nevado del Tolima 5.215 m</span>
+  <div class="coord" aria-label="Cómo atendemos">
+    <span>Toda Colombia</span><span>100 % a distancia</span><span>Pagos en pesos</span>
   </div>
 
-  <p class="tesis">Tecnología para que tu negocio venda más. <em>Del Tolima para toda Colombia.</em></p>
+  <p class="tesis">Tecnología para que tu negocio venda más. <em>En cualquier ciudad de Colombia.</em></p>
 
   <div class="cta">
     <a class="boton prin" href="https://agenciapublicitariakalarca-tech.github.io/muestras/">
@@ -147,7 +147,7 @@
   (function () {
     const c = document.getElementById("curvas"), g = c.getContext("2d");
     function color() { return getComputedStyle(document.documentElement).getPropertyValue("--curva").trim() || "rgba(15,81,50,.13)"; }
-    function altura(x, y) {           // dos cerros y una loma, como la cordillera
+    function altura(x, y) {           // dos cerros y una loma
       const p = (cx, cy, r, h) => h * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * r * r));
       return p(.78, .16, .22, 1) + p(.25, .05, .18, .7) + p(.6, .7, .35, .45) + .06 * Math.sin(x * 9) * Math.cos(y * 7);
     }
