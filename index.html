@@ -2,64 +2,177 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalarca · Agencia publicitaria</title>
-<meta name="description" content="Páginas, bots de WhatsApp, menús QR, páginas de enlaces, Google Maps y diseño 3D para negocios de toda Colombia.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalarca</title>
+<meta name="description" content="Agencia publicitaria del Tolima: páginas, bots de WhatsApp, menús QR, páginas de enlaces, Google Maps y diseño 3D para negocios de toda Colombia.">
+<meta property="og:title" content="Kalarca · Agencia publicitaria">
+<meta property="og:description" content="Tecnología para que tu negocio venda más. Del Tolima para toda Colombia.">
 <link rel="icon" href="kalarca.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-  :root { --verde:#0f5132; --medio:#2f8f5b; --lima:#9be15d; --crema:#f3f7f1; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:"Inter", system-ui, sans-serif; color:#fff; min-height:100vh;
-         background:linear-gradient(180deg, var(--verde) 0%, #0b3f27 100%); }
-  .caja { max-width:440px; margin:auto; padding:40px 20px 30px; text-align:center; }
-  .logo { width:110px; height:110px; margin:auto; border-radius:28px; box-shadow:0 10px 30px rgba(0,0,0,.3); }
-  h1 { margin-top:18px; font-size:34px; letter-spacing:-1px; }
-  .tipo { color:var(--lima); font-size:13px; font-weight:700; letter-spacing:4px; margin-top:4px; }
-  .lema { color:#d3e6da; margin-top:14px; font-size:15.5px; line-height:1.45; }
-  .enlaces { margin-top:26px; display:flex; flex-direction:column; gap:12px; }
-  a.e { display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit; text-align:left;
-        background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:14px 16px; }
-  a.e.prin { background:var(--lima); color:#0b2a1b; border-color:var(--lima); }
-  .ico { flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-size:21px; background:rgba(255,255,255,.1); }
-  a.e.prin .ico { background:rgba(0,0,0,.08); }
-  .tx b { display:block; font-size:16px; } .tx small { color:#bcd6c5; font-size:13px; } a.e.prin small { color:#1f4a31; }
-  .fl { margin-left:auto; opacity:.6; font-size:20px; }
-  .servicios { margin-top:24px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:16px; text-align:left; }
-  .servicios h2 { font-size:13px; color:var(--lima); letter-spacing:3px; margin-bottom:8px; }
-  .fila { display:flex; justify-content:space-between; gap:10px; font-size:14.5px; padding:7px 0; border-bottom:1px dashed rgba(255,255,255,.14); }
-  .fila:last-child { border:0; } .fila b { white-space:nowrap; }
-  footer { margin-top:24px; color:#8fb39c; font-size:12px; line-height:1.5; }
+  /* Layout: una sola columna tipo "ficha de ruta": cumbre (marca) arriba, curvas de nivel de fondo,
+     servicios como rutas que bajan hacia su muestra en vivo. */
+  :root {
+    --suelo: #eef3ec;      /* fondo: verde muy pálido, no gris */
+    --papel: #ffffff;      /* superficies */
+    --tinta: #0d2a1c;      /* texto principal */
+    --tenue: #4d6a5a;      /* texto secundario */
+    --bosque: #0f5132;     /* verde de la marca */
+    --ladera: #2f8f5b;     /* verde medio */
+    --lima: #9be15d;       /* señal / acento */
+    --curva: rgba(15, 81, 50, .13);  /* curvas de nivel */
+    --borde: rgba(13, 42, 28, .12);
+    --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+    --texto: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --dato: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --suelo: #0a1d14; --papel: #10291d; --tinta: #e8f3ea; --tenue: #9dbba8; --bosque: #9be15d;
+    --ladera: #6cc488; --lima: #9be15d; --curva: rgba(155, 225, 93, .10); --borde: rgba(232, 243, 234, .12); color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --suelo: #0a1d14; --papel: #10291d; --tinta: #e8f3ea; --tenue: #9dbba8; --bosque: #9be15d;
+    --ladera: #6cc488; --lima: #9be15d; --curva: rgba(155, 225, 93, .10); --borde: rgba(232, 243, 234, .12); color-scheme: dark }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--suelo); color: var(--tinta); font-family: var(--texto); font-size: 16px; line-height: 1.5; }
+  #curvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .hoja { position: relative; z-index: 1; max-width: 520px; margin: 0 auto;
+          padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+          padding-block: 28px 40px; display: flex; flex-direction: column; gap: 28px; }
+
+  /* Cumbre: la marca */
+  .cumbre { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+  .cumbre img { width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 8px 24px rgba(15, 81, 50, .25); }
+  .cumbre h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 44px; line-height: .95; letter-spacing: -1.5px; }
+  .cumbre .tipo { margin-top: 6px; font-family: var(--dato); font-size: 11.5px; letter-spacing: 2.5px; color: var(--ladera); }
+  .coord { font-family: var(--dato); font-size: 11.5px; color: var(--tenue); letter-spacing: .5px;
+           display: flex; flex-wrap: wrap; gap: 6px 14px; border-top: 1px dashed var(--borde); border-bottom: 1px dashed var(--borde); padding-block: 8px; }
+  .tesis { margin: 0; font-family: var(--display); font-weight: 600; font-size: 27px; line-height: 1.15; letter-spacing: -.5px; text-wrap: balance; }
+  .tesis em { font-style: normal; color: var(--ladera); }
+
+  .cta { display: grid; gap: 10px; }
+  .boton { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none;
+           border-radius: 14px; padding: 16px 18px; font-weight: 600; font-size: 16.5px; }
+  .boton.prin { background: var(--bosque); color: var(--papel); }
+  .boton.prin .fl { color: var(--lima); }
+  :root[data-theme="dark"] .boton.prin, :root[data-theme="dark"] .boton.prin .fl { color: #0a1d14; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .boton.prin, :root:not([data-theme="light"]) .boton.prin .fl { color: #0a1d14; } }
+  .boton small { display: block; font-weight: 400; font-size: 13.5px; opacity: .8; }
+  .boton:focus-visible, .ruta:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+
+  /* Rutas: cada servicio baja a su muestra */
+  h2 { margin: 0 0 4px; font-family: var(--dato); font-size: 12px; font-weight: 500; letter-spacing: 2.5px; color: var(--tenue); text-transform: uppercase; }
+  .rutas { display: flex; flex-direction: column; background: var(--papel); border: 1px solid var(--borde); border-radius: 18px; overflow: hidden; }
+  .ruta { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; padding: 15px 18px;
+          text-decoration: none; color: inherit; border-top: 1px solid var(--borde); }
+  .ruta:first-child { border-top: 0; }
+  .ruta b { font-size: 16px; font-weight: 600; }
+  .ruta span { grid-column: 1; font-size: 14px; color: var(--tenue); min-width: 0; }
+  .ruta .ver { font-style: normal; grid-row: 1 / span 2; grid-column: 2; font-family: var(--dato); font-size: 11.5px; color: var(--ladera); white-space: nowrap; }
+  a.ruta:hover { background: var(--suelo); }
+  .ruta .ver.sin { color: var(--tenue); opacity: .7; }
+
+  /* Cómo trabajamos: es una secuencia real, por eso va numerada */
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: paso; }
+  .pasos li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; counter-increment: paso; }
+  .pasos li::before { content: counter(paso); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+                      font-family: var(--dato); font-size: 13px; background: var(--papel); border: 1px solid var(--borde); color: var(--ladera); }
+  .pasos b { display: block; font-size: 15.5px; }
+  .pasos span { font-size: 14px; color: var(--tenue); }
+
+  .pago { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pago span { font-size: 13.5px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--borde); background: var(--papel); }
+  footer { font-family: var(--dato); font-size: 11.5px; color: var(--tenue); line-height: 1.7; border-top: 1px dashed var(--borde); padding-top: 14px; }
 </style>
 </head>
 <body>
-<div class="caja">
-  <img class="logo" src="kalarca.svg" alt="Kalarca">
-  <h1>kalarca</h1>
-  <div class="tipo">AGENCIA PUBLICITARIA</div>
-  <p class="lema">Tecnología para que tu negocio venda más.<br>Para negocios de toda Colombia, a distancia.</p>
+<canvas id="curvas" aria-hidden="true"></canvas>
+<main class="hoja">
 
-  <div class="enlaces">
-    <!-- Cambiar href="#" por el link real de cada cuenta cuando exista -->
-    <a class="e prin" href="#"><div class="ico">💬</div><div class="tx"><b>Escríbenos</b><small>Cuéntanos qué necesita tu negocio</small></div><span class="fl">›</span></a>
-    <a class="e" href="https://agenciapublicitariakalarca-tech.github.io/muestras/"><div class="ico">✨</div><div class="tx"><b>Mira nuestras muestras</b><small>Menú QR, páginas, enlaces y bots</small></div><span class="fl">›</span></a>
-    <a class="e" href="#"><div class="ico">📘</div><div class="tx"><b>Facebook</b><small>Consejos para vender más</small></div><span class="fl">›</span></a>
-    <a class="e" href="#"><div class="ico">📸</div><div class="tx"><b>Instagram</b><small>Ideas y trabajos</small></div><span class="fl">›</span></a>
-    <a class="e" href="#"><div class="ico">🎵</div><div class="tx"><b>TikTok</b><small>Tips cortos para tu negocio</small></div><span class="fl">›</span></a>
+  <header class="cumbre">
+    <img src="kalarca.svg" alt="Logo de Kalarca: montaña con señal">
+    <div>
+      <h1>kalarca</h1>
+      <div class="tipo">AGENCIA PUBLICITARIA</div>
+    </div>
+  </header>
+
+  <div class="coord" aria-label="Desde dónde trabajamos">
+    <span>4°39′ N · 75°19′ O</span><span>Cordillera Central · Tolima</span><span>Nevado del Tolima 5.215 m</span>
   </div>
 
-  <div class="servicios">
-    <h2>LO QUE HACEMOS</h2>
-    <div class="fila"><span>Páginas de enlaces con QR</span><b>›</b></div>
-    <div class="fila"><span>Tu negocio en Google Maps</span><b>›</b></div>
-    <div class="fila"><span>WhatsApp Business bien montado</span><b>›</b></div>
-    <div class="fila"><span>Menús y catálogos con QR</span><b>›</b></div>
-    <div class="fila"><span>Páginas para tu negocio</span><b>›</b></div>
-    <div class="fila"><span>Bots de WhatsApp que toman pedidos</span><b>›</b></div>
-    <div class="fila"><span>Diseño e impresión 3D con envío</span><b>›</b></div>
-    <p style="margin-top:10px;font-size:13px;color:#bcd6c5">Escríbenos y te enviamos precios y ejemplos.</p>
+  <p class="tesis">Tecnología para que tu negocio venda más. <em>Del Tolima para toda Colombia.</em></p>
+
+  <div class="cta">
+    <a class="boton prin" href="https://agenciapublicitariakalarca-tech.github.io/muestras/">
+      <span>Mira nuestras muestras<small>Ejemplos que puedes abrir y tocar</small></span><span class="fl" aria-hidden="true">→</span>
+    </a>
   </div>
 
-  <footer>Kalarca · Desde el Tolima para toda Colombia<br>Pagos: Nequi, transferencia o link de pago</footer>
-</div>
+  <section>
+    <h2>Rutas para tu negocio</h2>
+    <div class="rutas">
+      <a class="ruta" href="https://agenciapublicitariakalarca-tech.github.io/muestras/enlaces-barberia/"><b>Página de enlaces con QR</b><span>Un solo link con WhatsApp, redes, ubicación y precios</span><em class="ver">ver muestra →</em></a>
+      <a class="ruta" href="https://agenciapublicitariakalarca-tech.github.io/muestras/menu-qr/"><b>Menú o catálogo QR</b><span>Tus clientes ven tus productos desde la cámara del celular</span><em class="ver">ver muestra →</em></a>
+      <a class="ruta" href="https://agenciapublicitariakalarca-tech.github.io/muestras/pagina-ferreteria/"><b>Página para tu negocio</b><span>Que te encuentren en Google y te escriban</span><em class="ver">ver muestra →</em></a>
+      <a class="ruta" href="https://agenciapublicitariakalarca-tech.github.io/muestras/bot-chat/"><b>Bot de WhatsApp</b><span>Responde al instante y te deja el pedido listo</span><em class="ver">ver muestra →</em></a>
+      <div class="ruta"><b>Tu negocio en Google Maps</b><span>Perfil con fotos, horario, ubicación y botón de WhatsApp</span><em class="ver sin">a distancia</em></div>
+      <div class="ruta"><b>WhatsApp Business bien montado</b><span>Catálogo, bienvenida y respuestas rápidas</span><em class="ver sin">a distancia</em></div>
+      <div class="ruta"><b>Diseño e impresión 3D</b><span>La pieza que ya no se consigue, enviada a tu ciudad</span><em class="ver sin">con envío</em></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cómo trabajamos</h2>
+    <ol class="pasos">
+      <li><div><b>Nos cuentas de tu negocio</b><span>Qué vendes y qué te gustaría mejorar.</span></div></li>
+      <li><div><b>Te mostramos un ejemplo y el precio</b><span>Sin compromiso, antes de empezar.</span></div></li>
+      <li><div><b>Pagas el 50 % y lo hacemos</b><span>Todo a distancia, para cualquier ciudad de Colombia.</span></div></li>
+      <li><div><b>Lo revisas y pagas el resto</b><span>Te lo entregamos funcionando y te enseñamos a usarlo.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Medios de pago</h2>
+    <div class="pago"><span>Nequi</span><span>Transferencia o Bre-B</span><span>Link de pago</span></div>
+  </section>
+
+  <footer>Kalarca · Agencia publicitaria<br>Nuestras redes, muy pronto. Las muestras usan negocios inventados.</footer>
+</main>
+
+<script>
+  // Curvas de nivel: un relieve suave dibujado una sola vez (sin animación).
+  (function () {
+    const c = document.getElementById("curvas"), g = c.getContext("2d");
+    function color() { return getComputedStyle(document.documentElement).getPropertyValue("--curva").trim() || "rgba(15,81,50,.13)"; }
+    function altura(x, y) {           // dos cerros y una loma, como la cordillera
+      const p = (cx, cy, r, h) => h * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * r * r));
+      return p(.78, .16, .22, 1) + p(.25, .05, .18, .7) + p(.6, .7, .35, .45) + .06 * Math.sin(x * 9) * Math.cos(y * 7);
+    }
+    function dibujar() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+      c.width = w * dpr; c.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+      g.strokeStyle = color(); g.lineWidth = 1;
+      const paso = 6, cols = Math.ceil(w / paso) + 1, filas = Math.ceil(h / paso) + 1, esc = Math.max(w, h);
+      const v = (i, j) => altura(i * paso / esc, j * paso / esc);
+      for (let nivel = .08; nivel < 1.1; nivel += .07) {
+        g.beginPath();
+        for (let j = 0; j < filas - 1; j++) for (let i = 0; i < cols - 1; i++) {
+          const a = v(i, j), b = v(i + 1, j), d = v(i, j + 1), e = v(i + 1, j + 1), x = i * paso, y = j * paso, pts = [];
+          const corta = (p, q, x1, y1, x2, y2) => { if ((p - nivel) * (q - nivel) < 0) { const t = (nivel - p) / (q - p); pts.push([x1 + t * (x2 - x1), y1 + t * (y2 - y1)]); } };
+          corta(a, b, x, y, x + paso, y); corta(b, e, x + paso, y, x + paso, y + paso);
+          corta(d, e, x, y + paso, x + paso, y + paso); corta(a, d, x, y, x, y + paso);
+          if (pts.length >= 2) { g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); }
+        }
+        g.stroke();
+      }
+    }
+    dibujar();
+    addEventListener("resize", () => { clearTimeout(dibujar.t); dibujar.t = setTimeout(dibujar, 150); });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", dibujar);
+  })();
+</script>
 </body>
 </html>
