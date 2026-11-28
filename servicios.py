@@ -18,7 +18,7 @@ def m(carpeta):
     return f"{SITIO}/muestras/{carpeta}/"
 
 SERVICIOS = [
-  {"slug": "menu-qr", "nombre": "Menú y catálogo QR",
+  {"slug": "menu-qr", "desde": '$165.000', "nombre": "Menú y catálogo QR",
    "gancho": "Tus clientes apuntan la cámara y ven tus productos con fotos y precios.",
    "para": ["Restaurantes y cafeterías", "Panaderías y comidas rápidas", "Tiendas con catálogo", "Talleres y peluquerías con lista de precios"],
    "pasos": [("Nos mandas tu lista", "Productos, precios y fotos; si no tienes fotos, te decimos cómo tomarlas con el celular."),
@@ -27,7 +27,7 @@ SERVICIOS = [
    "incluye": ["Menú o catálogo por categorías", "Productos agotados ocultables", "Botón para pedir por WhatsApp", "Código QR y tarjeta para imprimir", "Cambios de precios del primer mes"],
    "ejemplos": [("La Sazón de Casa", "Menú con pedido: toca + y se arma el pedido con el total.", "menu-qr")],
    "entrega": "2 a 3 días"},
-  {"slug": "pagina-enlaces", "nombre": "Página de enlaces con QR",
+  {"slug": "pagina-enlaces", "desde": '$70.000', "nombre": "Página de enlaces con QR",
    "gancho": "Un solo link con tu WhatsApp, tus redes, tu ubicación y tus precios. Para la bio y para el mostrador.",
    "para": ["Barberías, salones y uñas", "Emprendimientos que venden por redes", "Panaderías, tiendas y restaurantes", "Profesionales independientes"],
    "pasos": [("Nos mandas tus datos", "Logo, WhatsApp, redes, dirección, horario y, si quieres, algunos precios."),
@@ -38,7 +38,7 @@ SERVICIOS = [
                 ("Barbería Filo", "Con agenda: eliges servicio, día y hora.", "enlaces-barberia"),
                 ("Panadería El Trigal", "Sencilla y clara, con precios.", "enlaces-panaderia")],
    "entrega": "1 a 2 días"},
-  {"slug": "pagina-negocio", "nombre": "Página para tu negocio",
+  {"slug": "pagina-negocio", "desde": '$490.000', "nombre": "Página para tu negocio",
    "gancho": "Tu propia dirección en internet: que te encuentren en Google y te escriban.",
    "para": ["Ferreterías y almacenes", "Empresas de servicios", "Talleres y fábricas pequeñas", "Cualquier negocio que quiera verse serio"],
    "pasos": [("Conversamos de tu negocio", "Qué vendes, a quién y qué quieres que hagan los visitantes."),
@@ -47,7 +47,7 @@ SERVICIOS = [
    "incluye": ["Diseño a la medida, para celular y computador", "Productos o servicios con fotos", "Horario que dice si estás abierto", "Ubicación, reseñas y botón de WhatsApp", "Lista para aparecer en Google"],
    "ejemplos": [("Ferretería La Cumbre", "Precios del día, horario real, ubicación y reseñas.", "pagina-ferreteria")],
    "entrega": "5 a 7 días"},
-  {"slug": "bot-whatsapp", "nombre": "Bot de WhatsApp",
+  {"slug": "bot-whatsapp", "desde": '$1.280.000', "nombre": "Bot de WhatsApp",
    "gancho": "Responde al instante, muestra tu menú, toma el pedido y te lo deja listo para confirmar.",
    "para": ["Domicilios y comidas", "Tiendas con muchos mensajes", "Negocios que atienden de noche", "Quien repite «precio?» todo el día"],
    "pasos": [("Nos cuentas qué te preguntan", "Las 10 preguntas más comunes, tu catálogo, horarios y zonas."),
@@ -56,7 +56,15 @@ SERVICIOS = [
    "incluye": ["Respuestas automáticas 24 horas", "Menú con botones", "Toma de pedidos con total y domicilio", "Aviso cuando hay un pedido nuevo", "Ajustes del primer mes"],
    "ejemplos": [("Pizzería Don Leo", "Mira la conversación mientras el bot escribe.", "bot-chat")],
    "entrega": "7 a 10 días"},
-  {"slug": "dropshippers", "nombre": "Para dropshippers",
+  {"slug": "asistente-ia", "desde": "$1.500.000", "nombre": "Asistente con IA",
+   "gancho": "Un asistente que entiende lo que tus clientes escriben con sus palabras y les responde como lo harías tú.",
+   "para": ["Negocios con muchas preguntas distintas", "Clínicas, academias e inmobiliarias", "Tiendas con catálogos grandes", "Quien quiere atender 24 horas sin contratar"],
+   "pasos": [("Nos pasas lo que sabes", "Precios, servicios, horarios, políticas y las preguntas que más te hacen."),
+             ("Lo entrenamos con tu negocio", "Responde solo con tu información y te avisa cuando algo necesita a una persona."),
+             ("Lo conectamos y lo afinamos", "En WhatsApp o en tu página; revisamos sus respuestas el primer mes.")],
+   "incluye": ["Respuestas en lenguaje natural, 24 horas", "Entrenado solo con la información de tu negocio", "Paso a una persona cuando hace falta", "Resumen de lo que más preguntan", "Ajustes del primer mes"],
+   "ejemplos": [], "visual": "asistente", "entrega": "10 a 15 días"},
+  {"slug": "dropshippers", "desde": None, "nombre": "Para dropshippers",
    "gancho": "Página de producto que convence y bot que confirma cada pedido antes del despacho.",
    "para": ["Dropshippers de Dropi u otras plataformas", "Tiendas que venden contraentrega", "Quien pierde plata en devoluciones", "Quien vende por anuncios en Meta o TikTok"],
    "pasos": [("Nos dices qué producto vendes", "Fotos, beneficios, precio y ciudades a las que envías."),
@@ -66,7 +74,7 @@ SERVICIOS = [
    "ejemplos": [("Página de producto", "Licuadora Brisa: llena el formulario de pedido.", "dropi-producto"),
                 ("Bot de confirmación", "Haz de compradora y mira el tablero.", "dropi-confirmacion")],
    "entrega": "5 a 10 días"},
-  {"slug": "google-maps", "nombre": "Tu negocio en Google Maps",
+  {"slug": "google-maps", "desde": '$330.000', "nombre": "Tu negocio en Google Maps",
    "gancho": "Que te encuentren cuando buscan «cerca de mí», con fotos, horario y botón de WhatsApp.",
    "para": ["Negocios con local", "Negocios que van a domicilio", "Quien no aparece en Google", "Quien tiene un perfil viejo o sin fotos"],
    "pasos": [("Revisamos si ya existes", "Si tu negocio ya aparece, lo reclamamos; si no, lo creamos."),
@@ -74,7 +82,7 @@ SERVICIOS = [
              ("Te guiamos en la verificación", "Google le pide al dueño un video o un código; te acompañamos por videollamada.")],
    "incluye": ["Perfil creado o reclamado", "Fotos, horario y descripción", "Botón de llamada y WhatsApp", "Guía para pedir reseñas"],
    "ejemplos": [("Panadería El Trigal", "Toca «Antes» y «Después» para ver la diferencia.", "perfil-maps")], "visual": "maps", "entrega": "2 a 3 días más la verificación de Google"},
-  {"slug": "whatsapp-business", "nombre": "WhatsApp Business bien montado",
+  {"slug": "whatsapp-business", "desde": '$110.000', "nombre": "WhatsApp Business bien montado",
    "gancho": "Catálogo, mensaje de bienvenida y respuestas rápidas: que tu WhatsApp venda solo.",
    "para": ["Quien vende por WhatsApp", "Emprendimientos que empiezan", "Negocios que escriben lo mismo todo el día", "Quien atiende desde el celular"],
    "pasos": [("Nos mandas productos y precios", "Con fotos; si no tienes, te decimos cómo tomarlas."),
@@ -82,13 +90,13 @@ SERVICIOS = [
              ("Te enseñamos a usarlo", "Etiquetas, respuestas rápidas y catálogo.")],
    "incluye": ["Perfil de empresa con horario y dirección", "Catálogo con fotos y precios", "Mensajes de bienvenida y ausencia", "Respuestas rápidas"],
    "ejemplos": [("Lucía Accesorios", "Perfil, catálogo, bienvenida automática y respuestas rápidas.", "whatsapp-business")], "visual": "whatsapp", "entrega": "1 día"},
-  {"slug": "diseno-3d", "nombre": "Diseño e impresión 3D",
+  {"slug": "diseno-3d", "desde": '$12.000', "nombre": "Diseño e impresión 3D",
    "gancho": "La pieza que ya no se consigue: la diseñamos, la imprimimos y te la enviamos.",
    "para": ["Repuestos de electrodomésticos", "Perillas, tapas, clips y soportes", "Prototipos y piezas a medida", "Llaveros, letreros y regalos con logo"],
    "pasos": [("Nos mandas fotos con medidas", "Con una regla al lado y para qué se usa la pieza."),
              ("La diseñamos y te cotizamos", "Elegimos el material según el uso: PLA, PETG o ABS."),
              ("La imprimimos y la enviamos", "A cualquier ciudad de Colombia.")],
-   "incluye": ["Diseño a partir de la pieza rota o de fotos", "Material según el uso", "Prueba de medidas", "Envío a toda Colombia"],
+   "incluye": ["Repuestos pequeños desde $25.000", "Piezas resistentes (engranajes, carcasas) desde $45.000", "Llaveros, figuras y letreros con logo desde $12.000", "Diseño a partir de la pieza rota o de fotos", "Envío a toda Colombia"],
    "ejemplos": [("Taller 3D", "Piezas reales que hemos diseñado y formulario para cotizar.", "taller-3d")], "visual": "ficha3d", "entrega": "2 a 4 días más el envío"},
 ]
 
@@ -99,6 +107,10 @@ VISUALES = {
 <div class="pf bueno"><small>ASÍ VENDE</small><div class="ft lg">TN</div><b>Tu Negocio</b><p>Catálogo · 24 productos</p></div></div>''',
   "ficha3d": '''<div class="fig ficha"><div class="fc">FICHA DE IMPRESIÓN</div><div><span>Pieza</span><b>Engranaje de licuadora</b></div><div><span>Material</span><b>PETG</b></div>
 <div><span>Relleno</span><b>40 %</b></div><div><span>Tiempo de máquina</span><b>2 h 15 min</b></div><div><span>Envío</span><b>A cualquier ciudad</b></div></div>''',
+  "asistente": '''<div class="fig ia"><div class="msj yo">Hola, ¿tienen cita para limpieza dental el sábado y cuánto vale?</div>
+<div class="msj bot"><small>Asistente · Tu Negocio</small>¡Hola! El sábado tenemos cita a las 9:00 a. m. y a las 11:30 a. m. La limpieza vale lo que aparece en nuestra lista de precios. ¿Te reservo una?</div>
+<div class="msj yo">La de las 11:30 porfa</div>
+<div class="msj bot"><small>Asistente · Tu Negocio</small>Listo ✅ Quedaste el sábado a las 11:30 a. m. Te enviamos un recordatorio el viernes.</div></div>''',
 }
 
 CSS = open(os.path.join(BASE, "servicios.css")).read() if os.path.exists(os.path.join(BASE, "servicios.css")) else ""
@@ -138,7 +150,8 @@ def pagina(s):
 <main class="hoja">
   <a class="marca" href="../../"><img src="../../kalarca.svg" alt=""><span>kalarca</span></a>
   <header><small class="eti">SERVICIO</small><h1>{e(s["nombre"])}</h1><p class="gancho">{e(s["gancho"])}</p>
-    <div class="datos"><span>Toda Colombia</span><span>A distancia</span><span>Entrega: {e(s["entrega"])}</span></div></header>
+    <div class="datos">{f'<span class="desde">Desde {e(s["desde"])}</span>' if s.get("desde") else '<span class="desde">Pregunta tu precio</span>'}<span>Toda Colombia</span><span>A distancia</span><span>Entrega: {e(s["entrega"])}</span></div>
+    <p class="intriga">{"El precio final depende de lo que necesites. " if s.get("desde") else ""}Pregúntanos por el tuyo: te lo decimos sin compromiso.</p></header>
   {ejemplos}
   <section><h2>Para quién es</h2><ul class="para">{"".join(f"<li>{e(x)}</li>" for x in s["para"])}</ul></section>
   <section><h2>Cómo funciona</h2><ol class="pasos">{pasos}</ol></section>

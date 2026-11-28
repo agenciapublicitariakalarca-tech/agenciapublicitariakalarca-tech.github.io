@@ -92,3 +92,11 @@ footer { font: 500 12px var(--dato); color: var(--tenue); border-top: 1px dashed
 .ficha span { color: #5c6f63; } .ficha b { font: 500 14px var(--dato); text-align: right; }
 
 .sello { justify-self: start; font: 700 11px var(--dato); letter-spacing: 1.2px; text-transform: uppercase; background: var(--lima); color: #0b2a19; padding: 4px 9px; border-radius: 99px; }
+
+.datos .desde { border: 0; background: var(--bosque); color: var(--sobre-bosque); font-weight: 700; }
+.intriga { margin: 6px 0 0; font-size: 14px; color: var(--ladera); font-weight: 600; }
+.fig.ia { display: grid; gap: 8px; background: var(--papel); border: 1px solid var(--borde); border-radius: 20px; padding: 16px; }
+.fig.ia .msj { max-width: 86%; padding: 10px 12px; border-radius: 14px; font-size: 14.5px; line-height: 1.4; }
+.fig.ia .yo { justify-self: end; background: var(--suelo); border-bottom-right-radius: 4px; }
+.fig.ia .bot { justify-self: start; background: var(--bosque); color: var(--sobre-bosque); border-bottom-left-radius: 4px; }
+.fig.ia .bot small { display: block; font: 500 10.5px var(--dato); letter-spacing: 1px; opacity: .75; margin-bottom: 3px; }
