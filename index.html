@@ -85,6 +85,13 @@
   .pago { display: flex; flex-wrap: wrap; gap: 8px; }
   .pago span { font-size: 13.5px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--borde); background: var(--papel); }
   footer { font-family: var(--dato); font-size: 11.5px; color: var(--tenue); line-height: 1.7; border-top: 1px dashed var(--borde); padding-top: 14px; }
+  .uso { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; text-decoration: none; color: var(--tinta);
+         background: var(--papel); border: 2px solid var(--ladera); border-radius: 18px; padding: 12px; }
+  .uso img { width: 96px; height: 120px; object-fit: cover; object-position: top; border-radius: 10px; display: block; }
+  .uso small { font-family: var(--dato); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; background: var(--lima); color: #0b2a19; padding: 3px 8px; border-radius: 99px; font-weight: 700; }
+  .uso b { display: block; margin-top: 6px; font-family: var(--display); font-size: 20px; line-height: 1.15; }
+  .uso span { display: block; color: var(--tenue); font-size: 14px; margin-top: 2px; }
+  .uso em { display: block; font-style: normal; color: var(--ladera); font-weight: 600; font-size: 14px; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -112,9 +119,17 @@
   </div>
 
   <section>
+    <h2>Ya lo usan</h2>
+    <a class="uso" href="https://agenciapublicitariakalarca-tech.github.io/clientes/chaparral-travel/">
+      <img src="clientes/chaparral-travel.png" alt="Página QR de Chaparral Travel">
+      <div><small>Cliente real</small><b>Chaparral Travel</b><span>Turismo de aventura: planes con fotos, reservas por WhatsApp y QR con su logo.</span><em>Ver su página →</em></div>
+    </a>
+  </section>
+
+  <section>
     <h2>Rutas para tu negocio</h2>
     <div class="rutas">
-      <a class="ruta" href="servicios/pagina-enlaces/"><b>Página de enlaces con QR</b><span>Un solo link con WhatsApp, redes, ubicación y precios</span><em class="ver">2 muestras →</em></a>
+      <a class="ruta" href="servicios/pagina-enlaces/"><b>Página de enlaces con QR</b><span>Un solo link con WhatsApp, redes, ubicación y precios</span><em class="ver">1 cliente + 2 muestras →</em></a>
       <a class="ruta" href="servicios/menu-qr/"><b>Menú o catálogo QR</b><span>Tus clientes ven tus productos desde la cámara del celular</span><em class="ver">muestra →</em></a>
       <a class="ruta" href="servicios/pagina-negocio/"><b>Página para tu negocio</b><span>Que te encuentren en Google y te escriban</span><em class="ver">muestra →</em></a>
       <a class="ruta" href="servicios/bot-whatsapp/"><b>Bot de WhatsApp</b><span>Responde al instante y te deja el pedido listo</span><em class="ver">muestra →</em></a>

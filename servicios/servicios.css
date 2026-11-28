@@ -90,3 +90,5 @@ footer { font: 500 12px var(--dato); color: var(--tenue); border-top: 1px dashed
 .ficha .fc { background: #0f5132; color: #9be15d; font: 500 12px var(--dato); letter-spacing: 3px; padding: 12px 18px; }
 .ficha div:not(.fc) { display: flex; justify-content: space-between; gap: 14px; padding: 11px 18px; border-bottom: 1px dashed #e1e8e2; font-size: 14.5px; }
 .ficha span { color: #5c6f63; } .ficha b { font: 500 14px var(--dato); text-align: right; }
+
+.sello { justify-self: start; font: 700 11px var(--dato); letter-spacing: 1.2px; text-transform: uppercase; background: var(--lima); color: #0b2a19; padding: 4px 9px; border-radius: 99px; }

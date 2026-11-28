@@ -10,7 +10,11 @@ SITIO = "https://agenciapublicitariakalarca-tech.github.io"
 CONTACTO = None   # ← poner aquí el link de WhatsApp o Instagram de Kalarca cuando exista
 e = html.escape
 
+CLIENTES = {"chaparral-travel": os.path.join(BASE, "..", "entregas", "clientes", "chaparral-travel")}   # clientes reales (no muestras)
+
 def m(carpeta):
+    if carpeta in CLIENTES:
+        return f"{SITIO}/clientes/{carpeta}/"
     return f"{SITIO}/muestras/{carpeta}/"
 
 SERVICIOS = [
@@ -30,7 +34,8 @@ SERVICIOS = [
              ("Te mostramos cómo queda", "Eliges el estilo y los colores; ajustamos lo que pidas."),
              ("Te entregamos link y QR", "El link para tu bio y una tarjeta con el QR para imprimir.")],
    "incluye": ["Botones a WhatsApp, redes y Google Maps", "Horario y precios destacados", "Tu logo y tus colores", "Código QR y tarjeta de 10×15 cm", "Cambios del primer mes"],
-   "ejemplos": [("Barbería Filo", "Con agenda: eliges servicio, día y hora.", "enlaces-barberia"),
+   "ejemplos": [("Chaparral Travel", "Turismo de aventura: planes con galerías, reservas por WhatsApp y QR con su logo.", "chaparral-travel"),
+                ("Barbería Filo", "Con agenda: eliges servicio, día y hora.", "enlaces-barberia"),
                 ("Panadería El Trigal", "Sencilla y clara, con precios.", "enlaces-panaderia")],
    "entrega": "1 a 2 días"},
   {"slug": "pagina-negocio", "nombre": "Página para tu negocio",
@@ -115,8 +120,8 @@ def pagina(s):
     otros = "".join(f'<a href="../{o["slug"]}/">{e(o["nombre"])}</a>' for o in SERVICIOS if o["slug"] != s["slug"])
     if s["ejemplos"]:
         ej = "".join(f'''<article class="ej"><a class="cap" href="{m(c)}" target="_blank" rel="noopener"><img src="{c}.png" alt="Captura de {e(n)}" loading="lazy"></a>
-<div class="ejt"><b>{e(n)}</b><span>{e(d)}</span><a class="qr" href="{m(c)}" target="_blank" rel="noopener" aria-label="Abrir la muestra {e(n)}">{qr_svg(m(c))}</a>
-<small>Toca el código (o escanéalo desde otro celular) para abrir la muestra</small></div></article>''' for n, d, c in s["ejemplos"])
+<div class="ejt">{'<span class="sello">Cliente real</span>' if c in CLIENTES else ''}<b>{e(n)}</b><span>{e(d)}</span><a class="qr" href="{m(c)}" target="_blank" rel="noopener" aria-label="Abrir la muestra {e(n)}">{qr_svg(m(c))}</a>
+<small>Toca el código (o escanéalo desde otro celular) para abrir {'su página' if c in CLIENTES else 'la muestra'}</small></div></article>''' for n, d, c in s["ejemplos"])
         ejemplos = f'<section><h2>Pruébalo</h2><div class="ejs">{ej}</div></section>'
     else:
         ejemplos = f'<section><h2>Así se ve</h2>{VISUALES[s["visual"]]}</section>'
@@ -140,7 +145,7 @@ def pagina(s):
   <section><h2>Qué incluye</h2><ul class="incluye">{"".join(f"<li>{e(x)}</li>" for x in s["incluye"])}</ul></section>
   {contacto()}
   <nav class="otros" aria-label="Otros servicios"><h2>Otros servicios</h2><div>{otros}</div></nav>
-  <footer>Kalarca · Agencia publicitaria · Las muestras usan negocios inventados.</footer>
+  <footer>Kalarca · Agencia publicitaria · Las muestras usan negocios inventados; los marcados «Cliente real» ya están en uso.</footer>
 </main>
 </body></html>
 '''
@@ -153,7 +158,7 @@ def main():
         d = os.path.join(raiz, s["slug"])
         os.makedirs(d, exist_ok=True)
         for _, _, c in s["ejemplos"]:
-            shutil.copy(os.path.join(MUESTRAS, c, "captura.png"), os.path.join(d, c + ".png"))
+            shutil.copy(os.path.join(CLIENTES.get(c) or os.path.join(MUESTRAS, c), "captura.png"), os.path.join(d, c + ".png"))
         open(os.path.join(d, "index.html"), "w").write(pagina(s))
     print(f"{len(SERVICIOS)} páginas en {raiz}")
 
