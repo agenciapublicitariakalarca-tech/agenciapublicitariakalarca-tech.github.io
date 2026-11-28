@@ -85,9 +85,9 @@
   .pago { display: flex; flex-wrap: wrap; gap: 8px; }
   .pago span { font-size: 13.5px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--borde); background: var(--papel); }
   footer { font-family: var(--dato); font-size: 11.5px; color: var(--tenue); line-height: 1.7; border-top: 1px dashed var(--borde); padding-top: 14px; }
-  .uso { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; text-decoration: none; color: var(--tinta);
+  .uso { display: grid; grid-template-columns: 124px 1fr; gap: 14px; align-items: center; text-decoration: none; color: var(--tinta);
          background: var(--papel); border: 2px solid var(--ladera); border-radius: 18px; padding: 12px; }
-  .uso img { width: 96px; height: 120px; object-fit: cover; object-position: top; border-radius: 10px; display: block; }
+  .uso img { width: 124px; height: 124px; object-fit: contain; background: #fff; border-radius: 12px; border: 1px solid var(--borde); display: block; }
   .uso small { font-family: var(--dato); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; background: var(--lima); color: #0b2a19; padding: 3px 8px; border-radius: 99px; font-weight: 700; }
   .uso b { display: block; margin-top: 6px; font-family: var(--display); font-size: 20px; line-height: 1.15; }
   .uso span { display: block; color: var(--tenue); font-size: 14px; margin-top: 2px; }
@@ -123,8 +123,8 @@
   <section>
     <h2>Ya lo usan</h2>
     <a class="uso" href="https://agenciapublicitariakalarca-tech.github.io/clientes/chaparral-travel/">
-      <img src="casos/chaparral-travel.png" alt="Página QR de Chaparral Travel">
-      <div><small>Cliente real</small><b>Chaparral Travel</b><span>Turismo de aventura: planes con fotos, reservas por WhatsApp y QR con su logo.</span><em>Ver su página →</em></div>
+      <img class="qr-cli" src="casos/chaparral-travel-qr.png" alt="Código QR de Chaparral Travel con su logo">
+      <div><small>Cliente real</small><b>Chaparral Travel</b><span>Turismo de aventura: planes con fotos, reservas por WhatsApp y QR con su logo.</span><em>Escanéalo o tócalo para ver su página →</em></div>
     </a>
   </section>
 

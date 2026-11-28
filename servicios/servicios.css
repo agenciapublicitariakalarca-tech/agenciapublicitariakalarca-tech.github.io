@@ -100,3 +100,4 @@ footer { font: 500 12px var(--dato); color: var(--tenue); border-top: 1px dashed
 .fig.ia .yo { justify-self: end; background: var(--suelo); border-bottom-right-radius: 4px; }
 .fig.ia .bot { justify-self: start; background: var(--bosque); color: var(--sobre-bosque); border-bottom-left-radius: 4px; }
 .fig.ia .bot small { display: block; font: 500 10.5px var(--dato); letter-spacing: 1px; opacity: .75; margin-bottom: 3px; }
+.qr img { width: 100%; height: auto; display: block; border-radius: 6px; }

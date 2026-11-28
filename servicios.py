@@ -132,7 +132,7 @@ def pagina(s):
     otros = "".join(f'<a href="../{o["slug"]}/">{e(o["nombre"])}</a>' for o in SERVICIOS if o["slug"] != s["slug"])
     if s["ejemplos"]:
         ej = "".join(f'''<article class="ej"><a class="cap" href="{m(c)}" target="_blank" rel="noopener"><img src="{c}.png" alt="Captura de {e(n)}" loading="lazy"></a>
-<div class="ejt">{'<span class="sello">Cliente real</span>' if c in CLIENTES else ''}<b>{e(n)}</b><span>{e(d)}</span><a class="qr" href="{m(c)}" target="_blank" rel="noopener" aria-label="Abrir la muestra {e(n)}">{qr_svg(m(c))}</a>
+<div class="ejt">{'<span class="sello">Cliente real</span>' if c in CLIENTES else ''}<b>{e(n)}</b><span>{e(d)}</span><a class="qr" href="{m(c)}" target="_blank" rel="noopener" aria-label="Abrir {e(n)}">{f'<img src="{c}-qr.png" alt="Código QR de {e(n)} con su logo">' if c in CLIENTES else qr_svg(m(c))}</a>
 <small>Toca el código (o escanéalo desde otro celular) para abrir {'su página' if c in CLIENTES else 'la muestra'}</small></div></article>''' for n, d, c in s["ejemplos"])
         ejemplos = f'<section><h2>Pruébalo</h2><div class="ejs">{ej}</div></section>'
     else:
@@ -172,6 +172,8 @@ def main():
         os.makedirs(d, exist_ok=True)
         for _, _, c in s["ejemplos"]:
             shutil.copy(os.path.join(CLIENTES.get(c) or os.path.join(MUESTRAS, c), "captura.png"), os.path.join(d, c + ".png"))
+            if c in CLIENTES:
+                shutil.copy(os.path.join(BASE, "casos", c + "-qr.png"), os.path.join(d, c + "-qr.png"))
         open(os.path.join(d, "index.html"), "w").write(pagina(s))
     print(f"{len(SERVICIOS)} páginas en {raiz}")
 
