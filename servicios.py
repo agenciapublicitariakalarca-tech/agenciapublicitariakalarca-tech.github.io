@@ -7,7 +7,12 @@ import os, re, html, shutil, subprocess
 BASE = os.path.dirname(os.path.abspath(__file__))
 MUESTRAS = os.path.join(BASE, "..", "muestras")
 SITIO = "https://agenciapublicitariakalarca-tech.github.io"
-CONTACTO = None   # ← poner aquí el link de WhatsApp o Instagram de Kalarca cuando exista
+WHATSAPP = "573006975454"   # número de Kalarca (lo atiende el asistente); el texto «vi su página» marca el origen
+from urllib.parse import quote
+WA_ICONO = '<svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg>'
+
+def enlace_wa(texto):
+    return f"https://wa.me/{WHATSAPP}?text={quote(texto)}"
 e = html.escape
 
 CLIENTES = {"chaparral-travel": os.path.join(BASE, "..", "entregas", "clientes", "chaparral-travel")}   # clientes reales (no muestras)
@@ -122,10 +127,14 @@ def qr_svg(url):
     return re.sub(r'<svg[^>]*?width="[^"]*" height="[^"]*"', lambda x: re.sub(r' (width|height)="[^"]*"', "", x.group(0)), s, count=1)
 
 
-def contacto():
-    if CONTACTO:
-        return f'<a class="boton" href="{e(CONTACTO)}" target="_blank" rel="noopener">Pide el tuyo y te cotizamos <span aria-hidden="true">→</span></a>'
-    return '<div class="pronto"><b>Pide el tuyo</b><span>Muy pronto podrás escribirnos por WhatsApp y redes desde aquí. Mientras tanto, mira las demás muestras.</span><a href="../../muestras/">Ver todas las muestras →</a></div>'
+def contacto(s):
+    url = e(enlace_wa(f"Hola, vi su página y me interesa: {s['nombre']}"))
+    return f'<a class="boton wa" href="{url}" target="_blank" rel="noopener"><span>Pide el tuyo por WhatsApp<small>Te respondemos al instante y te cotizamos sin compromiso</small></span>{WA_ICONO}</a>'
+
+
+def flotante(s):
+    url = e(enlace_wa(f"Hola, vi su página y me interesa: {s['nombre']}"))
+    return f'<a class="wa-flota" href="{url}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{WA_ICONO}</a>'
 
 
 def pagina(s):
@@ -156,10 +165,11 @@ def pagina(s):
   <section><h2>Para quién es</h2><ul class="para">{"".join(f"<li>{e(x)}</li>" for x in s["para"])}</ul></section>
   <section><h2>Cómo funciona</h2><ol class="pasos">{pasos}</ol></section>
   <section><h2>Qué incluye</h2><ul class="incluye">{"".join(f"<li>{e(x)}</li>" for x in s["incluye"])}</ul></section>
-  {contacto()}
+  {contacto(s)}
   <nav class="otros" aria-label="Otros servicios"><h2>Otros servicios</h2><div>{otros}</div></nav>
   <footer>Kalarca · Agencia publicitaria · Las muestras usan negocios inventados; los marcados «Cliente real» ya están en uso.</footer>
 </main>
+{flotante(s)}
 </body></html>
 '''
 

@@ -59,6 +59,13 @@
   .boton.prin .fl { color: var(--lima); }
   :root[data-theme="dark"] .boton.prin, :root[data-theme="dark"] .boton.prin .fl { color: #0a1d14; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .boton.prin, :root:not([data-theme="light"]) .boton.prin .fl { color: #0a1d14; } }
+
+  .boton.wa { background: #25d366; color: #06301a; margin-top: 10px; }
+  .boton.wa .fl { display: inline-flex; }
+  .wa-flota { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; width: 58px; height: 58px; border-radius: 50%;
+    display: grid; place-items: center; background: #25d366; color: #06301a; box-shadow: 0 6px 20px rgba(0,0,0,.25); text-decoration: none; }
+  .wa-flota:focus-visible { outline: 3px solid var(--lima, #9be15d); outline-offset: 3px; }
+  @media print { .wa-flota { display: none; } }
   .boton small { display: block; font-weight: 400; font-size: 13.5px; opacity: .8; }
   .boton:focus-visible, .ruta:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
 
@@ -117,6 +124,9 @@
   <div class="cta">
     <a class="boton prin" href="https://agenciapublicitariakalarca-tech.github.io/muestras/">
       <span>Mira nuestras muestras<small>Ejemplos que puedes abrir y tocar</small></span><span class="fl" aria-hidden="true">→</span>
+    </a>
+    <a class="boton wa" href="https://wa.me/573006975454?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">
+      <span>Escríbenos por WhatsApp<small>Te respondemos al instante, todo por chat</small></span><span class="fl"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg></span>
     </a>
   </div>
 
@@ -196,5 +206,6 @@
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", dibujar);
   })();
 </script>
+<a class="wa-flota" href="https://wa.me/573006975454?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg></a>
 </body>
 </html>
