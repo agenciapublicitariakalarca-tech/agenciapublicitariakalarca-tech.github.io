@@ -39,7 +39,9 @@ SERVICIOS = [
              ("Te mostramos cómo queda", "Eliges el estilo y los colores; ajustamos lo que pidas."),
              ("Te entregamos link y QR", "El link para tu bio y una tarjeta con el QR para imprimir.")],
    "incluye": ["Botones a WhatsApp, redes y Google Maps", "Horario y precios destacados", "Tu logo y tus colores", "Código QR y tarjeta de 10×15 cm", "Cambios del primer mes"],
-   "ejemplos": [("Chaparral Travel", "Turismo de aventura: planes con galerías, reservas por WhatsApp y QR con su logo.", "chaparral-travel"),
+   "niveles": [("Básica", 85000, "Botones a WhatsApp, redes y mapa · logo y colores · horario y precios · QR y tarjeta", "Como Panadería El Trigal"),
+               ("Completa", 150000, "Todo lo de la básica + secciones con fotos y galerías · reservas por WhatsApp · QR con tu logo al centro", "Como Chaparral Travel")],
+   "ejemplos": [("Chaparral Travel", "Nivel Completa · turismo de aventura: planes con galerías, reservas por WhatsApp y QR con su logo.", "chaparral-travel"),
                 ("Barbería Filo", "Con agenda: eliges servicio, día y hora.", "enlaces-barberia"),
                 ("Panadería El Trigal", "Sencilla y clara, con precios.", "enlaces-panaderia")],
    "entrega": "1 a 2 días"},
@@ -146,6 +148,15 @@ def paquete(mes, meses, desc):
     return int(mes * meses * (1 - desc)) // 5000 * 5000
 
 
+def niveles(s):
+    if not s.get("niveles"):
+        return ""
+    t = "".join(f'''<div class="plan{' top' if i else ''}"><small>{e(n)}</small><b>desde {pesos(p)}</b><span>{e(q)}</span><span><i>{e(ej)}</i></span></div>''' for i, (n, p, q, ej) in enumerate(s["niveles"]))
+    return f'''<section><h2>Elige tu nivel</h2>
+  <p class="plan-nota">El precio sube según lo que lleve tu página. Te decimos el valor exacto cuando nos cuentes qué necesitas.</p>
+  <div class="planes">{t}</div></section>'''
+
+
 def planes(s):
     if not s.get("plan"):
         return ""
@@ -189,6 +200,7 @@ def pagina(s):
   <section><h2>Para quién es</h2><ul class="para">{"".join(f"<li>{e(x)}</li>" for x in s["para"])}</ul></section>
   <section><h2>Cómo funciona</h2><ol class="pasos">{pasos}</ol></section>
   <section><h2>Qué incluye</h2><ul class="incluye">{"".join(f"<li>{e(x)}</li>" for x in s["incluye"])}</ul></section>
+  {niveles(s)}
   {planes(s)}
   {contacto(s)}
   <nav class="otros" aria-label="Otros servicios"><h2>Otros servicios</h2><div>{otros}</div></nav>
