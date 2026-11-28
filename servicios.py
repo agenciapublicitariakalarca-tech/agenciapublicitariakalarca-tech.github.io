@@ -169,7 +169,6 @@ def pagina(s):
   <nav class="otros" aria-label="Otros servicios"><h2>Otros servicios</h2><div>{otros}</div></nav>
   <footer>Kalarca · Agencia publicitaria · Las muestras usan negocios inventados; los marcados «Cliente real» ya están en uso.</footer>
 </main>
-{flotante(s)}
 </body></html>
 '''
 
