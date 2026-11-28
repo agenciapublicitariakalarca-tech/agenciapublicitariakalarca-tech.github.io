@@ -43,7 +43,7 @@ SERVICIOS = [
                 ("Barbería Filo", "Con agenda: eliges servicio, día y hora.", "enlaces-barberia"),
                 ("Panadería El Trigal", "Sencilla y clara, con precios.", "enlaces-panaderia")],
    "entrega": "1 a 2 días"},
-  {"slug": "pagina-negocio", "desde": '$330.000', "nombre": "Página para tu negocio",
+  {"slug": "pagina-negocio", "desde": '$330.000', "plan": (330000, 45000, "El servidor de la página y un mantenimiento sencillo"), "nombre": "Página para tu negocio",
    "gancho": "Tu propia dirección en internet: que te encuentren en Google y te escriban.",
    "para": ["Ferreterías y almacenes", "Empresas de servicios", "Talleres y fábricas pequeñas", "Cualquier negocio que quiera verse serio"],
    "pasos": [("Conversamos de tu negocio", "Qué vendes, a quién y qué quieres que hagan los visitantes."),
@@ -52,7 +52,7 @@ SERVICIOS = [
    "incluye": ["Diseño a la medida, para celular y computador", "Productos o servicios con fotos", "Horario que dice si estás abierto", "Ubicación, reseñas y botón de WhatsApp", "Lista para aparecer en Google"],
    "ejemplos": [("Ferretería La Cumbre", "Precios del día, horario real, ubicación y reseñas.", "pagina-ferreteria")],
    "entrega": "5 a 7 días"},
-  {"slug": "bot-whatsapp", "desde": '$95.000/mes', "nombre": "Bot de WhatsApp",
+  {"slug": "bot-whatsapp", "desde": '$95.000/mes', "plan": (350000, 95000, "El servidor, el número conectado y un mantenimiento sencillo"), "nombre": "Bot de WhatsApp",
    "gancho": "Responde al instante, muestra tu menú, toma el pedido y te lo deja listo para confirmar.",
    "para": ["Domicilios y comidas", "Tiendas con muchos mensajes", "Negocios que atienden de noche", "Quien repite «precio?» todo el día"],
    "pasos": [("Nos cuentas qué te preguntan", "Las 10 preguntas más comunes, tu catálogo, horarios y zonas."),
@@ -61,7 +61,7 @@ SERVICIOS = [
    "incluye": ["Respuestas automáticas 24 horas", "Menú con botones", "Toma de pedidos con total y domicilio", "Aviso cuando hay un pedido nuevo", "Ajustes del primer mes"],
    "ejemplos": [("Pizzería Don Leo", "Mira la conversación mientras el bot escribe.", "bot-chat")],
    "entrega": "7 a 10 días"},
-  {"slug": "asistente-ia", "desde": "$145.000/mes", "nombre": "Asistente con IA",
+  {"slug": "asistente-ia", "desde": "$145.000/mes", "plan": (425000, 145000, "El servidor, la IA, el número conectado y un mantenimiento sencillo"), "nombre": "Asistente con IA",
    "gancho": "Un asistente que entiende lo que tus clientes escriben con sus palabras y les responde como lo harías tú.",
    "para": ["Negocios con muchas preguntas distintas", "Clínicas, academias e inmobiliarias", "Tiendas con catálogos grandes", "Quien quiere atender 24 horas sin contratar"],
    "pasos": [("Nos pasas lo que sabes", "Precios, servicios, horarios, políticas y las preguntas que más te hacen."),
@@ -137,6 +137,30 @@ def flotante(s):
     return f'<a class="wa-flota" href="{url}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{WA_ICONO}</a>'
 
 
+def pesos(n):
+    return "$" + f"{n:,}".replace(",", ".")
+
+
+def paquete(mes, meses, desc):
+    """Mensualidad × meses con descuento, redondeado hacia abajo a $5.000 (regla de precios de Kalarca)."""
+    return int(mes * meses * (1 - desc)) // 5000 * 5000
+
+
+def planes(s):
+    if not s.get("plan"):
+        return ""
+    montaje, mes, cubre = s["plan"]
+    p6, p12 = paquete(mes, 6, .10), paquete(mes, 12, .15)
+    return f'''<section><h2>Montaje y mantenimiento</h2>
+  <p class="plan-nota">Pagas el montaje una sola vez (la mitad al empezar y la mitad al entregar). Después, el mantenimiento lo mantiene funcionando: {e(cubre.lower())}.</p>
+  <div class="planes">
+    <div class="plan"><small>Montaje · una vez</small><b>{pesos(montaje)}</b><span>Lo dejamos listo y te enseñamos a usarlo</span></div>
+    <div class="plan"><small>Mantenimiento · mes a mes</small><b>{pesos(mes)}<i>/mes</i></b><span>Se paga cada mes</span></div>
+    <div class="plan"><small>Paquete 6 meses · −10 %</small><b>{pesos(p6)}</b><span>Equivale a ≈ {pesos(p6 // 6 // 1000 * 1000)}/mes</span></div>
+    <div class="plan top"><small>Paquete 12 meses · −15 %</small><b>{pesos(p12)}</b><span>Equivale a ≈ {pesos(p12 // 12 // 1000 * 1000)}/mes · el mejor precio</span></div>
+  </div></section>'''
+
+
 def pagina(s):
     otros = "".join(f'<a href="../{o["slug"]}/">{e(o["nombre"])}</a>' for o in SERVICIOS if o["slug"] != s["slug"])
     if s["ejemplos"]:
@@ -165,6 +189,7 @@ def pagina(s):
   <section><h2>Para quién es</h2><ul class="para">{"".join(f"<li>{e(x)}</li>" for x in s["para"])}</ul></section>
   <section><h2>Cómo funciona</h2><ol class="pasos">{pasos}</ol></section>
   <section><h2>Qué incluye</h2><ul class="incluye">{"".join(f"<li>{e(x)}</li>" for x in s["incluye"])}</ul></section>
+  {planes(s)}
   {contacto(s)}
   <nav class="otros" aria-label="Otros servicios"><h2>Otros servicios</h2><div>{otros}</div></nav>
   <footer>Kalarca · Agencia publicitaria · Las muestras usan negocios inventados; los marcados «Cliente real» ya están en uso.</footer>
