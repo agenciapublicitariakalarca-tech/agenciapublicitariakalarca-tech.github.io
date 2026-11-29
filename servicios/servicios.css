@@ -153,3 +153,10 @@ label.plan:has(input:checked) .elegir { color: var(--bosque); }
 .factura.falta .fact-t { color: #d93025; }
 .cuenta li.total b { font-size: 18px; }
 .boton.wa.bloq { background: color-mix(in srgb, #25d366 35%, var(--papel)); color: var(--tenue); cursor: not-allowed; }
+/* Dominio compacto (2026-11-29) */
+.planes.dom { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.planes.dom .plan { padding: 9px 10px; gap: 1px; border-radius: 12px; }
+.planes.dom .plan small { font-size: 10.5px; }
+.planes.dom .plan b { font-size: 15px; line-height: 1.2; } .planes.dom .plan b i { font-size: 11px; }
+.planes.dom .plan span { font-size: 12px; line-height: 1.3; }
+.planes.dom .plan .elegir { font-size: 12px; margin-top: 2px; }

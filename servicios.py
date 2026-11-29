@@ -195,7 +195,7 @@ addEventListener('DOMContentLoaded', function () {
   function act() {
     var r = f.querySelector('input[name="opcion"]:checked'), d = f.querySelector('input[name="dominio"]:checked');
     if (d) { document.querySelector('#f-dom span').textContent = d.dataset.linea; document.querySelector('#f-dom b').textContent = d.dataset.precio.replace(/<[^>]+>/g, ''); }
-    if (!r || (conDom && !d)) { if (b) document.getElementById('elegido').textContent = !r ? 'Primero elige una forma de pagar el mantenimiento' : 'Falta: ¿ya tienes dominio o necesitas uno?'; return; }
+    if (!r || (conDom && !d)) { if (b) document.getElementById('elegido').textContent = !r ? 'Primero elige una forma de pagar el mantenimiento' : 'Falta: elige una opción de dominio'; return; }
     var v = +r.dataset.valor, t = m + v;
     f.classList.remove('falta'); f.classList.add('lista');
     document.querySelector('#f-man span').textContent = r.dataset.linea;
@@ -203,7 +203,7 @@ addEventListener('DOMContentLoaded', function () {
     document.getElementById('f-tot').textContent = fmt(t);
     document.getElementById('f-nota').textContent = r.dataset.nota + (d && d.value === 'necesito dominio' ? ' El dominio se paga aparte cada año.' : '');
     var txt = 'Montaje ' + fmt(m) + ' + mantenimiento ' + r.value + ' ' + fmt(v) + ' · total desde ' + fmt(t);
-    if (d) txt += d.value === 'necesito dominio' ? ' + dominio (' + d.dataset.precio.replace(/<[^>]+>/g, '') + ', aparte)' : ' · ya tengo dominio';
+    if (d) txt += d.value === 'necesito dominio' ? ' + dominio (' + d.dataset.precio.replace(/<[^>]+>/g, '') + ', aparte)' : ' · ' + d.value;
     if (b) {
       b.classList.remove('bloq'); b.removeAttribute('aria-disabled');
       b.href = 'https://wa.me/' + b.dataset.tel + '?text=' + encodeURIComponent(b.dataset.base + ' · ' + txt);
@@ -231,9 +231,10 @@ def dominio(s):
     op = lambda nombre, titulo, precio, detalle, linea: (
         f'<label class="plan"><input type="radio" name="dominio" value="{e(nombre)}" data-linea="{e(linea)}" data-precio="{e(precio)}">'
         f'<small>{e(titulo)}</small><b>{precio}</b><span>{e(detalle)}</span><em class="elegir">Elegir</em></label>')
-    return (f'\n    <p class="fact-t">+ ¿Ya tienes dominio (tunegocio.com)?</p>\n    <div class="planes">'
-            + op("ya tengo dominio", "Ya tengo dominio", "$0", "Lo conectamos a tu página sin costo", "Dominio · ya lo tiene")
-            + op("necesito dominio", "Necesito uno", f"{rango}<i>/año</i>", "Estimado según la terminación (.com, .co, .com.co); se paga aparte cada año", "Dominio · estimado por año (aparte)")
+    return (f'\n    <p class="fact-t">+ Dominio (tunegocio.com)</p>\n    <div class="planes dom">'
+            + op("sin dominio", "Sin dominio", "$0", "Dirección gratis de Kalarca", "Dominio · sin dominio (dirección gratis)")
+            + op("ya tengo dominio", "Ya tengo", "$0", "Lo conectamos", "Dominio · ya lo tiene")
+            + op("necesito dominio", "Necesito uno", f"{rango}<i>/año</i>", "Estimado, aparte", "Dominio · estimado por año (aparte)")
             + '</div>')
 
 

@@ -594,8 +594,8 @@
     <div class="fija"><span class="chk" aria-hidden="true">✓</span><div><small>Incluido · obligatorio · una sola vez</small><b>Montaje</b><span>Lo dejamos listo y te enseñamos a usarlo</span></div><b class="v">$330.000</b></div>
     <p class="fact-t">+ Elige una forma de pagar el mantenimiento</p>
     <div class="planes tres"><label class="plan"><input type="radio" name="opcion" value="mes a mes" data-valor="45000" data-linea="Mantenimiento · primer mes" data-nota="Después pagas $45.000 cada mes mientras lo uses."><small>Mes a mes</small><b>$45.000<i>/mes</i></b><span>Pagas cada mes mientras lo uses</span><em class="elegir">Elegir</em></label><label class="plan"><input type="radio" name="opcion" value="paquete 6 meses" data-valor="240000" data-linea="Mantenimiento · 6 meses (−10 %)" data-nota="Cubre 6 meses de mantenimiento; después renuevas o sigues mes a mes."><small>6 meses · −10 %</small><b>$240.000</b><span>Equivale a ≈ $40.000/mes</span><em class="elegir">Elegir</em></label><label class="plan top"><input type="radio" name="opcion" value="paquete 12 meses" data-valor="455000" data-linea="Mantenimiento · 12 meses (−15 %)" data-nota="Cubre 12 meses de mantenimiento; después renuevas o sigues mes a mes."><small>12 meses · −15 %</small><b>$455.000</b><span>Equivale a ≈ $37.000/mes · el mejor precio</span><em class="elegir">Elegir</em></label></div>
-    <p class="fact-t">+ ¿Ya tienes dominio (tunegocio.com)?</p>
-    <div class="planes"><label class="plan"><input type="radio" name="dominio" value="ya tengo dominio" data-linea="Dominio · ya lo tiene" data-precio="$0"><small>Ya tengo dominio</small><b>$0</b><span>Lo conectamos a tu página sin costo</span><em class="elegir">Elegir</em></label><label class="plan"><input type="radio" name="dominio" value="necesito dominio" data-linea="Dominio · estimado por año (aparte)" data-precio="$60.000 a $130.000&lt;i&gt;/año&lt;/i&gt;"><small>Necesito uno</small><b>$60.000 a $130.000<i>/año</i></b><span>Estimado según la terminación (.com, .co, .com.co); se paga aparte cada año</span><em class="elegir">Elegir</em></label></div>
+    <p class="fact-t">+ Dominio (tunegocio.com)</p>
+    <div class="planes dom"><label class="plan"><input type="radio" name="dominio" value="sin dominio" data-linea="Dominio · sin dominio (dirección gratis)" data-precio="$0"><small>Sin dominio</small><b>$0</b><span>Dirección gratis de Kalarca</span><em class="elegir">Elegir</em></label><label class="plan"><input type="radio" name="dominio" value="ya tengo dominio" data-linea="Dominio · ya lo tiene" data-precio="$0"><small>Ya tengo</small><b>$0</b><span>Lo conectamos</span><em class="elegir">Elegir</em></label><label class="plan"><input type="radio" name="dominio" value="necesito dominio" data-linea="Dominio · estimado por año (aparte)" data-precio="$60.000 a $130.000&lt;i&gt;/año&lt;/i&gt;"><small>Necesito uno</small><b>$60.000 a $130.000<i>/año</i></b><span>Estimado, aparte</span><em class="elegir">Elegir</em></label></div>
     <ul class="desglose cuenta" aria-live="polite"><li><span>Montaje</span><b>$330.000</b></li><li id="f-man"><span>Mantenimiento · elige una opción</span><b>—</b></li><li id="f-dom"><span>Dominio · elige una opción</span><b>—</b></li><li class="total"><span>Total para empezar desde</span><b id="f-tot">—</b></li></ul>
     <p class="plan-nota peque" id="f-nota">Elige una forma de pagar el mantenimiento para ver el total y poder enviarlo por WhatsApp.</p>
   </div>
@@ -618,7 +618,7 @@ addEventListener('DOMContentLoaded', function () {
   function act() {
     var r = f.querySelector('input[name="opcion"]:checked'), d = f.querySelector('input[name="dominio"]:checked');
     if (d) { document.querySelector('#f-dom span').textContent = d.dataset.linea; document.querySelector('#f-dom b').textContent = d.dataset.precio.replace(/<[^>]+>/g, ''); }
-    if (!r || (conDom && !d)) { if (b) document.getElementById('elegido').textContent = !r ? 'Primero elige una forma de pagar el mantenimiento' : 'Falta: ¿ya tienes dominio o necesitas uno?'; return; }
+    if (!r || (conDom && !d)) { if (b) document.getElementById('elegido').textContent = !r ? 'Primero elige una forma de pagar el mantenimiento' : 'Falta: elige una opción de dominio'; return; }
     var v = +r.dataset.valor, t = m + v;
     f.classList.remove('falta'); f.classList.add('lista');
     document.querySelector('#f-man span').textContent = r.dataset.linea;
@@ -626,7 +626,7 @@ addEventListener('DOMContentLoaded', function () {
     document.getElementById('f-tot').textContent = fmt(t);
     document.getElementById('f-nota').textContent = r.dataset.nota + (d && d.value === 'necesito dominio' ? ' El dominio se paga aparte cada año.' : '');
     var txt = 'Montaje ' + fmt(m) + ' + mantenimiento ' + r.value + ' ' + fmt(v) + ' · total desde ' + fmt(t);
-    if (d) txt += d.value === 'necesito dominio' ? ' + dominio (' + d.dataset.precio.replace(/<[^>]+>/g, '') + ', aparte)' : ' · ya tengo dominio';
+    if (d) txt += d.value === 'necesito dominio' ? ' + dominio (' + d.dataset.precio.replace(/<[^>]+>/g, '') + ', aparte)' : ' · ' + d.value;
     if (b) {
       b.classList.remove('bloq'); b.removeAttribute('aria-disabled');
       b.href = 'https://wa.me/' + b.dataset.tel + '?text=' + encodeURIComponent(b.dataset.base + ' · ' + txt);
