@@ -160,3 +160,11 @@ label.plan:has(input:checked) .elegir { color: var(--bosque); }
 .planes.dom .plan b { font-size: 15px; line-height: 1.2; } .planes.dom .plan b i { font-size: 11px; }
 .planes.dom .plan span { font-size: 12px; line-height: 1.3; }
 .planes.dom .plan .elegir { font-size: 12px; margin-top: 2px; }
+/* Desglose de la mensualidad, pequeño y debajo del botón (2026-11-29) */
+.mes-chico { margin-top: -14px; max-width: 420px; }
+.mes-chico .desg-t { font-size: 13px; margin: 0 0 6px; color: var(--tenue); font-weight: 600; }
+.mes-chico .desglose { border-radius: 12px; }
+.mes-chico .desglose li { padding: 6px 10px; font-size: 12.5px; }
+.mes-chico .desglose li b { font-size: 12px; }
+.mes-chico .desglose li.total { font-size: 13px; }
+.mes-chico .plan-nota.peque { font-size: 11.5px; margin-top: 6px; }

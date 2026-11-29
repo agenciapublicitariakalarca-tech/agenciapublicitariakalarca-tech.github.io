@@ -238,6 +238,17 @@ def dominio(s):
             + '</div>')
 
 
+def desglose_mes(s):
+    """¿En qué se va la mensualidad? — pequeño, debajo del botón de WhatsApp."""
+    if not s.get("plan"):
+        return ""
+    _, mes, _, desglose = s["plan"]
+    filas = "".join(f'<li><span>{e(n)}</span><b>{pesos(v)}</b></li>' for n, v in desglose)
+    return f'''<section class="mes-chico"><h3 class="desg-t">¿En qué se va la mensualidad?</h3>
+  <ul class="desglose">{filas}<li class="total"><span>Mensualidad desde</span><b>{pesos(mes)}/mes</b></li></ul>
+  <p class="plan-nota peque">Valores aproximados por negocio. Si tu proyecto lleva más cosas, el precio puede subir: te lo decimos antes de empezar.</p></section>'''
+
+
 def planes(s):
     if not s.get("plan"):
         return ""
@@ -261,9 +272,6 @@ def planes(s):
     <ul class="desglose cuenta" aria-live="polite"><li><span>Montaje</span><b>{pesos(montaje)}</b></li><li id="f-man"><span>Mantenimiento · elige una opción</span><b>—</b></li>{'<li id="f-dom"><span>Dominio · elige una opción</span><b>—</b></li>' if s.get("dominio") else ""}<li class="total"><span>Total para empezar desde</span><b id="f-tot">—</b></li></ul>
     <p class="plan-nota peque" id="f-nota">Elige una forma de pagar el mantenimiento para ver el total y poder enviarlo por WhatsApp.</p>
   </div>
-  <h3 class="desg-t">¿En qué se va la mensualidad?</h3>
-  <ul class="desglose">{filas}<li class="total"><span>Mensualidad desde</span><b>{pesos(mes)}/mes</b></li></ul>
-  <p class="plan-nota peque">Valores aproximados por negocio. Si tu proyecto lleva más cosas, el precio puede subir: te lo decimos antes de empezar.</p>
 </section>''' + FACTURA_JS
 
 
@@ -341,6 +349,7 @@ def pagina(s):
   {niveles(s)}
   {planes(s)}
   {contacto(s)}
+  {desglose_mes(s)}
   <nav class="otros" aria-label="Otros servicios"><h2>Otros servicios</h2><div>{otros}</div></nav>
   <footer>Kalarca · Agencia publicitaria · Las muestras usan negocios inventados; los marcados «Cliente real» ya están en uso.</footer>
 </main>
