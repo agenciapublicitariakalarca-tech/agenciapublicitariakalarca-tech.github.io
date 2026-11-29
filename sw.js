@@ -1,11 +1,11 @@
 /* Kalarca: funciona como app y sin señal. Al cambiar archivos, subir VERSION (hacer-app.py --version). */
-const VERSION = 'kalarca-v3';
+const VERSION = 'kalarca-v4';
 const ARCHIVOS = ["./", "apple-touch-icon.png", "como-app.js", "google517361a6d6bd4301.html", "icono-192.png", "icono-512.png", "icono-maskable-512.png", "index.html", "kalarca.svg", "manifest.webmanifest", "privacidad/index.html", "servicios/servicios.css", "servicios/asistente-ia/index.html", "servicios/bot-whatsapp/index.html", "servicios/diseno-3d/index.html", "servicios/dropshippers/index.html", "servicios/google-maps/index.html", "servicios/menu-qr/index.html", "servicios/pagina-enlaces/index.html", "servicios/pagina-negocio/index.html", "servicios/whatsapp-business/index.html"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(ARCHIVOS.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k.startsWith(VERSION.replace(/-v\d+$/, '-'))).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
