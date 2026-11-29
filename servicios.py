@@ -49,7 +49,7 @@ SERVICIOS = [
                 ("Barbería Filo", "Con agenda: eliges servicio, día y hora.", "enlaces-barberia"),
                 ("Panadería El Trigal", "Sencilla y clara, con precios.", "enlaces-panaderia")],
    "entrega": "1 a 2 días"},
-  {"slug": "pagina-negocio", "desde": '$330.000', "plan": (330000, 45000, "El servidor de la página y un mantenimiento sencillo", [("Servidor y certificado de seguridad", 15000), ("Mantenimiento: revisar que funcione y cambios pequeños", 30000)]), "nombre": "Página para tu negocio",
+  {"slug": "pagina-negocio", "desde": '$330.000', "dominio": (60000, 130000), "plan": (330000, 45000, "El servidor de la página y un mantenimiento sencillo", [("Servidor y certificado de seguridad", 15000), ("Mantenimiento: revisar que funcione y cambios pequeños", 30000)]), "nombre": "Página para tu negocio",
    "gancho": "Tu propia dirección en internet: que te encuentren en Google y te escriban.",
    "para": ["Ferreterías y almacenes", "Empresas de servicios", "Talleres y fábricas pequeñas", "Cualquier negocio que quiera verse serio"],
    "pasos": [("Conversamos de tu negocio", "Qué vendes, a quién y qué quieres que hagan los visitantes."),
@@ -191,15 +191,19 @@ addEventListener('DOMContentLoaded', function () {
       if (b.classList.contains('bloq')) { ev.preventDefault(); f.classList.add('falta'); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     });
   }
+  var conDom = !!f.querySelector('input[name="dominio"]');
   function act() {
-    var r = f.querySelector('input[name="opcion"]:checked'); if (!r) return;
+    var r = f.querySelector('input[name="opcion"]:checked'), d = f.querySelector('input[name="dominio"]:checked');
+    if (d) { document.querySelector('#f-dom span').textContent = d.dataset.linea; document.querySelector('#f-dom b').textContent = d.dataset.precio.replace(/<[^>]+>/g, ''); }
+    if (!r || (conDom && !d)) { if (b) document.getElementById('elegido').textContent = !r ? 'Primero elige una forma de pagar el mantenimiento' : 'Falta: ¿ya tienes dominio o necesitas uno?'; return; }
     var v = +r.dataset.valor, t = m + v;
     f.classList.remove('falta'); f.classList.add('lista');
     document.querySelector('#f-man span').textContent = r.dataset.linea;
     document.querySelector('#f-man b').textContent = fmt(v);
     document.getElementById('f-tot').textContent = fmt(t);
-    document.getElementById('f-nota').textContent = r.dataset.nota;
+    document.getElementById('f-nota').textContent = r.dataset.nota + (d && d.value === 'necesito dominio' ? ' El dominio se paga aparte cada año.' : '');
     var txt = 'Montaje ' + fmt(m) + ' + mantenimiento ' + r.value + ' ' + fmt(v) + ' · total desde ' + fmt(t);
+    if (d) txt += d.value === 'necesito dominio' ? ' + dominio (' + d.dataset.precio.replace(/<[^>]+>/g, '') + ', aparte)' : ' · ya tengo dominio';
     if (b) {
       b.classList.remove('bloq'); b.removeAttribute('aria-disabled');
       b.href = 'https://wa.me/' + b.dataset.tel + '?text=' + encodeURIComponent(b.dataset.base + ' · ' + txt);
@@ -216,6 +220,21 @@ def opcion_mant(nombre, titulo, valor, precio, detalle, linea, nota, marcada=Fal
     return (f'<label class="plan{" top" if top else ""}"><input type="radio" name="opcion" value="{e(nombre)}"{" checked" if marcada else ""}'
             f' data-valor="{valor}" data-linea="{e(linea)}" data-nota="{e(nota)}">'
             f'<small>{e(titulo)}</small><b>{precio}</b><span>{e(detalle)}</span><em class="elegir">Elegir</em></label>')
+
+
+def dominio(s):
+    """Solo para servicios con dominio propio: ¿ya lo tiene o necesita uno? (costo estimado por año, aparte)."""
+    if not s.get("dominio"):
+        return ""
+    a, b = s["dominio"]
+    rango = f"{pesos(a)} a {pesos(b)}"
+    op = lambda nombre, titulo, precio, detalle, linea: (
+        f'<label class="plan"><input type="radio" name="dominio" value="{e(nombre)}" data-linea="{e(linea)}" data-precio="{e(precio)}">'
+        f'<small>{e(titulo)}</small><b>{precio}</b><span>{e(detalle)}</span><em class="elegir">Elegir</em></label>')
+    return (f'\n    <p class="fact-t">+ ¿Ya tienes dominio (tunegocio.com)?</p>\n    <div class="planes">'
+            + op("ya tengo dominio", "Ya tengo dominio", "$0", "Lo conectamos a tu página sin costo", "Dominio · ya lo tiene")
+            + op("necesito dominio", "Necesito uno", f"{rango}<i>/año</i>", "Estimado según la terminación (.com, .co, .com.co); se paga aparte cada año", "Dominio · estimado por año (aparte)")
+            + '</div>')
 
 
 def planes(s):
@@ -237,8 +256,8 @@ def planes(s):
   <div class="factura" data-montaje="{montaje}">
     <div class="fija"><span class="chk" aria-hidden="true">✓</span><div><small>Incluido · obligatorio · una sola vez</small><b>Montaje</b><span>Lo dejamos listo y te enseñamos a usarlo</span></div><b class="v">{pesos(montaje)}</b></div>
     <p class="fact-t">+ Elige una forma de pagar el mantenimiento</p>
-    <div class="planes tres">{opciones}</div>
-    <ul class="desglose cuenta" aria-live="polite"><li><span>Montaje</span><b>{pesos(montaje)}</b></li><li id="f-man"><span>Mantenimiento · elige una opción</span><b>—</b></li><li class="total"><span>Total para empezar desde</span><b id="f-tot">—</b></li></ul>
+    <div class="planes tres">{opciones}</div>{dominio(s)}
+    <ul class="desglose cuenta" aria-live="polite"><li><span>Montaje</span><b>{pesos(montaje)}</b></li><li id="f-man"><span>Mantenimiento · elige una opción</span><b>—</b></li>{'<li id="f-dom"><span>Dominio · elige una opción</span><b>—</b></li>' if s.get("dominio") else ""}<li class="total"><span>Total para empezar desde</span><b id="f-tot">—</b></li></ul>
     <p class="plan-nota peque" id="f-nota">Elige una forma de pagar el mantenimiento para ver el total y poder enviarlo por WhatsApp.</p>
   </div>
   <h3 class="desg-t">¿En qué se va la mensualidad?</h3>
