@@ -148,10 +148,17 @@ def paquete(mes, meses, desc):
     return int(mes * meses * (1 - desc)) // 5000 * 5000
 
 
+def tarjeta(s, opcion, titulo, precio, detalle, top=False):
+    """Tarjeta que abre WhatsApp con el servicio y la opción elegida (el asistente sabe que viene de la página)."""
+    url = e(enlace_wa(f"Hola, vi su página y me interesa: {s['nombre']} · {opcion}"))
+    return (f'<a class="plan{" top" if top else ""}" href="{url}" target="_blank" rel="noopener">'
+            f'<small>{e(titulo)}</small><b>{precio}</b><span>{e(detalle)}</span><em class="elegir">Elegir por WhatsApp →</em></a>')
+
+
 def niveles(s):
     if not s.get("niveles"):
         return ""
-    t = "".join(f'''<div class="plan{' top' if i else ''}"><small>{e(n)}</small><b>desde {pesos(p)}</b><span>{e(q)}</span><span><i>{e(ej)}</i></span></div>''' for i, (n, p, q, ej) in enumerate(s["niveles"]))
+    t = "".join(tarjeta(s, f"nivel {n}", n, f"desde {pesos(p)}", f"{q} · {ej}", top=bool(i)) for i, (n, p, q, ej) in enumerate(s["niveles"]))
     return f'''<section><h2>Elige tu nivel</h2>
   <p class="plan-nota">El precio sube según lo que lleve tu página. Te decimos el valor exacto cuando nos cuentes qué necesitas.</p>
   <div class="planes">{t}</div></section>'''
@@ -167,10 +174,10 @@ def planes(s):
     return f'''<section><h2>Montaje y mantenimiento</h2>
   <p class="plan-nota">Son dos pagos distintos. El <b>montaje</b> es el trabajo de dejarlo listo: se paga una sola vez (la mitad al empezar y la mitad al entregar). La <b>mensualidad</b> es lo que cuesta mantenerlo funcionando cada mes: {e(cubre[0].lower() + cubre[1:])}.</p>
   <div class="planes">
-    <div class="plan"><small>Montaje · una sola vez</small><b>desde {pesos(montaje)}</b><span>Lo dejamos listo y te enseñamos a usarlo</span></div>
-    <div class="plan"><small>Mensualidad · mes a mes</small><b>desde {pesos(mes)}<i>/mes</i></b><span>Se paga cada mes mientras lo uses</span></div>
-    <div class="plan"><small>Paquete 6 meses · −10 %</small><b>desde {pesos(p6)}</b><span>Equivale a ≈ {pesos(p6 // 6 // 1000 * 1000)}/mes</span></div>
-    <div class="plan top"><small>Paquete 12 meses · −15 %</small><b>desde {pesos(p12)}</b><span>Equivale a ≈ {pesos(p12 // 12 // 1000 * 1000)}/mes · el mejor precio</span></div>
+    {tarjeta(s, "Montaje + mes a mes", "Montaje · una sola vez", f"desde {pesos(montaje)}", "Lo dejamos listo y te enseñamos a usarlo")}
+    {tarjeta(s, "Mes a mes", "Mensualidad · mes a mes", f"desde {pesos(mes)}<i>/mes</i>", "Se paga cada mes mientras lo uses")}
+    {tarjeta(s, "Paquete 6 meses", "Paquete 6 meses · −10 %", f"desde {pesos(p6)}", f"Equivale a ≈ {pesos(p6 // 6 // 1000 * 1000)}/mes")}
+    {tarjeta(s, "Paquete 12 meses", "Paquete 12 meses · −15 %", f"desde {pesos(p12)}", f"Equivale a ≈ {pesos(p12 // 12 // 1000 * 1000)}/mes · el mejor precio", top=True)}
   </div>
   <h3 class="desg-t">¿En qué se va la mensualidad?</h3>
   <ul class="desglose">{filas}<li class="total"><span>Mensualidad desde</span><b>{pesos(mes)}/mes</b></li></ul>
