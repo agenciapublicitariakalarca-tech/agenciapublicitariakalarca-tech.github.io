@@ -1,6 +1,6 @@
 /* Kalarca: funciona como app y sin señal. Al cambiar archivos, subir VERSION (hacer-app.py --version). */
-const VERSION = 'kalarca-v2';
-const ARCHIVOS = ["./", "apple-touch-icon.png", "como-app.js", "icono-192.png", "icono-512.png", "icono-maskable-512.png", "index.html", "kalarca.svg", "manifest.webmanifest", "privacidad/index.html", "servicios/servicios.css", "servicios/asistente-ia/index.html", "servicios/bot-whatsapp/index.html", "servicios/diseno-3d/index.html", "servicios/dropshippers/index.html", "servicios/google-maps/index.html", "servicios/menu-qr/index.html", "servicios/pagina-enlaces/index.html", "servicios/pagina-negocio/index.html", "servicios/whatsapp-business/index.html"];
+const VERSION = 'kalarca-v3';
+const ARCHIVOS = ["./", "apple-touch-icon.png", "como-app.js", "google517361a6d6bd4301.html", "icono-192.png", "icono-512.png", "icono-maskable-512.png", "index.html", "kalarca.svg", "manifest.webmanifest", "privacidad/index.html", "servicios/servicios.css", "servicios/asistente-ia/index.html", "servicios/bot-whatsapp/index.html", "servicios/diseno-3d/index.html", "servicios/dropshippers/index.html", "servicios/google-maps/index.html", "servicios/menu-qr/index.html", "servicios/pagina-enlaces/index.html", "servicios/pagina-negocio/index.html", "servicios/whatsapp-business/index.html"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(ARCHIVOS.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
