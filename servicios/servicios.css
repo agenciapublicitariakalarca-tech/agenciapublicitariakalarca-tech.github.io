@@ -121,3 +121,10 @@ footer { font: 500 12px var(--dato); color: var(--tenue); border-top: 1px dashed
 .plan span { font-size: 13.5px; color: var(--tenue); }
 .plan.top { border: 2px solid var(--lima); }
 .boton.wa { flex-wrap: nowrap; } .boton.wa > span { flex: 1; min-width: 0; } .boton.wa > svg { flex: none; }
+.desg-t { font-size: 17px; margin: 22px 0 8px; }
+.desglose { list-style: none; padding: 0; margin: 0; background: var(--papel); border: 1px solid var(--borde); border-radius: 16px; overflow: hidden; }
+.desglose li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; border-top: 1px solid var(--borde); }
+.desglose li:first-child { border-top: 0; }
+.desglose li b { font-family: var(--dato); white-space: nowrap; }
+.desglose li.total { font-weight: 600; background: color-mix(in srgb, var(--lima) 18%, transparent); }
+.plan-nota.peque { font-size: 13px; margin-top: 10px; }
