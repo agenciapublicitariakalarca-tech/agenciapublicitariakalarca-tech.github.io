@@ -15,7 +15,8 @@ def enlace_wa(texto):
     return f"https://wa.me/{WHATSAPP}?text={quote(texto)}"
 e = html.escape
 
-CLIENTES = {"chaparral-travel": os.path.join(BASE, "..", "entregas", "clientes", "chaparral-travel")}   # clientes reales (no muestras)
+CLIENTES = {"chaparral-travel": os.path.join(BASE, "..", "entregas", "clientes", "chaparral-travel"),
+            "proex-carnicos": os.path.join(BASE, "..", "..", "proex-carnicos")}   # clientes reales (no muestras)
 
 def m(carpeta):
     if carpeta in CLIENTES:
@@ -32,7 +33,8 @@ SERVICIOS = [
    "incluye": ["Menú o catálogo por categorías", "Carrito que arma el pedido con el total", "Productos agotados ocultables", "Pedido directo a tu WhatsApp", "Código QR y tarjeta para imprimir", "Cambios de precios del primer mes"],
    "niveles": [("Básico", 150000, "Tu menú con carrito: eligen los productos y te llega el pedido con el total por WhatsApp · lo básico de tu negocio (logo, horario, dirección y WhatsApp) · QR y tarjeta para imprimir", "Como La Sazón de Casa"),
                ("Completo", 250000, "Todo lo del básico + más cosas a tu gusto: fotos y galerías, secciones, redes, mapa y lo que tu negocio necesite · QR con tu logo al centro", "Como Chaparral Travel")],
-   "ejemplos": [("La Sazón de Casa", "Nivel Básico · menú con carrito: toca + y se arma el pedido con el total.", "menu-qr")],
+   "ejemplos": [("PROEX Cárnicos", "Cliente real · catálogo de carnes tipo libro: pasas las hojas, eliges los cortes y el pedido llega con el total a su WhatsApp.", "proex-carnicos"),
+                ("La Sazón de Casa", "Nivel Básico · menú con carrito: toca + y se arma el pedido con el total.", "menu-qr")],
    "entrega": "2 a 3 días"},
   {"slug": "pagina-enlaces", "desde": '$85.000', "nombre": "Página de enlaces con QR",
    "gancho": "Un solo link con tu WhatsApp, tus redes, tu ubicación y tus precios. Para la bio y para el mostrador.",
@@ -234,7 +236,7 @@ def sitemap_y_robots():
     import datetime
     hoy = datetime.date.today().isoformat()
     urls = [(SITIO + "/", "1.0")] + [(f"{SITIO}/servicios/{x['slug']}/", "0.8") for x in SERVICIOS] + [
-        (SITIO + "/muestras/", "0.7"), (SITIO + "/clientes/chaparral-travel/", "0.6"), (SITIO + "/privacidad/", "0.2")]
+        (SITIO + "/muestras/", "0.7"), (SITIO + "/clientes/chaparral-travel/", "0.6"), (SITIO + "/clientes/proex-carnicos/", "0.6"), (SITIO + "/privacidad/", "0.2")]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n"
     open(os.path.join(BASE, "sitemap.xml"), "w").write(xml)
