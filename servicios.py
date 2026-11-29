@@ -130,9 +130,21 @@ def qr_svg(url):
 
 
 def contacto(s):
-    url = e(enlace_wa(f"Hola, vi su página y me interesa: {s['nombre']}"))
-    return f'<a class="boton wa" href="{url}" target="_blank" rel="noopener"><span>Pide el tuyo por WhatsApp<small>Te respondemos al instante y te cotizamos sin compromiso</small></span>{WA_ICONO}</a>'
-
+    base = f"Hola, vi su página y me interesa: {s['nombre']}"
+    url = e(enlace_wa(base))
+    if not (s.get("plan") or s.get("niveles")):
+        return f'<a class="boton wa" href="{url}" target="_blank" rel="noopener"><span>Pide el tuyo por WhatsApp<small>Te respondemos al instante y te cotizamos sin compromiso</small></span>{WA_ICONO}</a>'
+    return (f'<a class="boton wa" id="pedir" data-base="{e(base)}" data-tel="{WHATSAPP}" href="{url}" target="_blank" rel="noopener">'
+            f'<span>Pide el tuyo por WhatsApp<small id="elegido">Elige una opción arriba o escríbenos sin elegir</small></span>{WA_ICONO}</a>'
+            """<script>
+document.querySelectorAll('input[name="opcion"]').forEach(function (r) {
+  r.addEventListener('change', function () {
+    var b = document.getElementById('pedir');
+    b.href = 'https://wa.me/' + b.dataset.tel + '?text=' + encodeURIComponent(b.dataset.base + ' · ' + r.value);
+    document.getElementById('elegido').textContent = 'Elegiste: ' + r.value + ' · toca para enviarlo';
+  });
+});
+</script>""")
 
 def flotante(s):
     url = e(enlace_wa(f"Hola, vi su página y me interesa: {s['nombre']}"))
@@ -149,10 +161,9 @@ def paquete(mes, meses, desc):
 
 
 def tarjeta(s, opcion, titulo, precio, detalle, top=False):
-    """Tarjeta que abre WhatsApp con el servicio y la opción elegida (el asistente sabe que viene de la página)."""
-    url = e(enlace_wa(f"Hola, vi su página y me interesa: {s['nombre']} · {opcion}"))
-    return (f'<a class="plan{" top" if top else ""}" href="{url}" target="_blank" rel="noopener">'
-            f'<small>{e(titulo)}</small><b>{precio}</b><span>{e(detalle)}</span><em class="elegir">Elegir por WhatsApp →</em></a>')
+    """Opción de un menú de selección: se elige aquí y se pide con el botón de WhatsApp de abajo."""
+    return (f'<label class="plan{" top" if top else ""}"><input type="radio" name="opcion" value="{e(opcion)}">'
+            f'<small>{e(titulo)}</small><b>{precio}</b><span>{e(detalle)}</span><em class="elegir">Elegir</em></label>')
 
 
 def niveles(s):

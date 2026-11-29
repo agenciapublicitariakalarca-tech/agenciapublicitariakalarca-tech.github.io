@@ -128,7 +128,13 @@ footer { font: 500 12px var(--dato); color: var(--tenue); border-top: 1px dashed
 .desglose li b { font-family: var(--dato); white-space: nowrap; }
 .desglose li.total { font-weight: 600; background: color-mix(in srgb, var(--lima) 18%, transparent); }
 .plan-nota.peque { font-size: 13px; margin-top: 10px; }
-a.plan { text-decoration: none; color: inherit; cursor: pointer; transition: transform .12s, box-shadow .12s; }
-a.plan:hover, a.plan:active { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(15, 81, 50, .15); }
-a.plan:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
 .plan .elegir { font-style: normal; font-weight: 600; font-size: 13.5px; color: var(--ladera); margin-top: 4px; }
+/* Menú de selección de paquetes (2026-11-28) */
+label.plan { cursor: pointer; position: relative; transition: transform .12s, box-shadow .12s, border-color .12s; }
+label.plan input { position: absolute; opacity: 0; pointer-events: none; }
+label.plan:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(15, 81, 50, .12); }
+label.plan:has(input:focus-visible) { outline: 3px solid var(--lima); outline-offset: 3px; }
+label.plan .elegir::before { content: "○ "; }
+label.plan:has(input:checked) { border: 2px solid var(--ladera); background: color-mix(in srgb, var(--lima) 22%, var(--papel)); box-shadow: 0 6px 18px rgba(15, 81, 50, .18); }
+label.plan:has(input:checked) .elegir::before { content: "● "; }
+label.plan:has(input:checked) .elegir { color: var(--bosque); }
