@@ -23,13 +23,15 @@ def m(carpeta):
     return f"{SITIO}/muestras/{carpeta}/"
 
 SERVICIOS = [
-  {"slug": "menu-qr", "desde": '$120.000', "nombre": "Menú y catálogo QR",
+  {"slug": "menu-qr", "desde": '$150.000', "nombre": "Menú y catálogo QR",
    "gancho": "Tus clientes apuntan la cámara y ven tus productos con fotos y precios.",
    "para": ["Restaurantes y cafeterías", "Panaderías y comidas rápidas", "Tiendas con catálogo", "Talleres y peluquerías con lista de precios"],
    "pasos": [("Nos mandas tu lista", "Productos, precios y fotos; si no tienes fotos, te decimos cómo tomarlas con el celular."),
              ("Lo armamos con tu marca", "Tus colores, tu logo, categorías y botón para pedir por WhatsApp."),
              ("Te entregamos el QR", "Listo para imprimir en las mesas, el mostrador o la vitrina.")],
    "incluye": ["Menú o catálogo por categorías", "Productos agotados ocultables", "Botón para pedir por WhatsApp", "Código QR y tarjeta para imprimir", "Cambios de precios del primer mes"],
+   "niveles": [("Básico", 150000, "Menú o catálogo por categorías con fotos y precios · logo y colores · botón de WhatsApp · QR y tarjeta para imprimir", "Para mostrar lo que vendes"),
+               ("Completo", 250000, "Todo lo del básico + carrito que arma el pedido con el total y lo manda por WhatsApp · QR con tu logo al centro", "Como La Sazón de Casa")],
    "ejemplos": [("La Sazón de Casa", "Menú con pedido: toca + y se arma el pedido con el total.", "menu-qr")],
    "entrega": "2 a 3 días"},
   {"slug": "pagina-enlaces", "desde": '$85.000', "nombre": "Página de enlaces con QR",
@@ -171,7 +173,7 @@ def niveles(s):
         return ""
     t = "".join(tarjeta(s, f"nivel {n}", n, f"desde {pesos(p)}", f"{q} · {ej}", top=bool(i)) for i, (n, p, q, ej) in enumerate(s["niveles"]))
     return f'''<section><h2>Elige tu nivel</h2>
-  <p class="plan-nota">El precio sube según lo que lleve tu página. Te decimos el valor exacto cuando nos cuentes qué necesitas.</p>
+  <p class="plan-nota">El precio sube según lo que lleve {"tu menú" if s["slug"] == "menu-qr" else "tu página"}. Te decimos el valor exacto cuando nos cuentes qué necesitas.</p>
   <div class="planes">{t}</div></section>'''
 
 
