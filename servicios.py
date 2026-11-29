@@ -195,6 +195,50 @@ def planes(s):
   <p class="plan-nota peque">Valores aproximados por negocio. Si tu proyecto lleva más cosas, el precio puede subir: te lo decimos antes de empezar.</p></section>'''
 
 
+def _precio(desde):
+    """«$120.000» → 120000; «$95.000/mes» → 95000. None si no hay."""
+    if not desde:
+        return None
+    n = re.sub(r"[^0-9]", "", desde.split("/")[0])
+    return int(n) if n else None
+
+
+def seo_cabeza(s):
+    """Título, descripción, canonical, vista previa (WhatsApp/Facebook) y datos estructurados de un servicio.
+    Nunca lleva dirección física (decisión del usuario: no ubicarlo)."""
+    import json
+    url = f"{SITIO}/servicios/{s['slug']}/"
+    titulo = f"{s['nombre']} desde {s['desde']} · Kalarca" if s.get("desde") else f"{s['nombre']} · Kalarca"
+    ld = {"@context": "https://schema.org", "@type": "Service", "name": s["nombre"], "description": s["gancho"], "url": url,
+          "areaServed": {"@type": "Country", "name": "Colombia"},
+          "provider": {"@type": "ProfessionalService", "name": "Kalarca · Agencia publicitaria", "url": SITIO + "/",
+                       "telephone": "+57 300 697 5454"}}
+    precio = _precio(s.get("desde"))
+    if precio:
+        ld["offers"] = {"@type": "Offer", "priceCurrency": "COP", "price": precio, "url": url,
+                        "description": f"Desde {s['desde']}"}
+    return (f'<title>{e(titulo)}</title>\n'
+            f'<meta name="description" content="{e(s["gancho"])} Para negocios de toda Colombia, 100 % por chat.">\n'
+            f'<link rel="canonical" href="{url}">\n<meta name="robots" content="index, follow">\n'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Kalarca"><meta property="og:locale" content="es_CO">\n'
+            f'<meta property="og:url" content="{url}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(s["gancho"])}">\n'
+            f'<meta property="og:image" content="{SITIO}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+
+
+def sitemap_y_robots():
+    """sitemap.xml y robots.txt en la raíz del sitio (se regeneran con cada corrida)."""
+    import datetime
+    hoy = datetime.date.today().isoformat()
+    urls = [(SITIO + "/", "1.0")] + [(f"{SITIO}/servicios/{x['slug']}/", "0.8") for x in SERVICIOS] + [
+        (SITIO + "/muestras/", "0.7"), (SITIO + "/clientes/chaparral-travel/", "0.6"), (SITIO + "/privacidad/", "0.2")]
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+        f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n"
+    open(os.path.join(BASE, "sitemap.xml"), "w").write(xml)
+    open(os.path.join(BASE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITIO}/sitemap.xml\n")
+
+
 def pagina(s):
     otros = "".join(f'<a href="../{o["slug"]}/">{e(o["nombre"])}</a>' for o in SERVICIOS if o["slug"] != s["slug"])
     if s["ejemplos"]:
@@ -207,8 +251,7 @@ def pagina(s):
     pasos = "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in s["pasos"])
     return f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(s["nombre"])} · Kalarca</title>
-<meta name="description" content="{e(s["gancho"])}"><meta property="og:title" content="{e(s["nombre"])} · Kalarca"><meta property="og:description" content="{e(s["gancho"])}">
+{seo_cabeza(s)}
 <link rel="icon" href="../../favicon.png">\n<link rel="manifest" href="../../manifest.webmanifest">\n<link rel="apple-touch-icon" href="../../apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Kalarca">\n<script src="../../como-app.js" data-nombre="Kalarca" data-color="#2f8f5b" data-sw="../../sw.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -244,7 +287,8 @@ def main():
             if c in CLIENTES:
                 shutil.copy(os.path.join(BASE, "casos", c + "-qr.png"), os.path.join(d, c + "-qr.png"))
         open(os.path.join(d, "index.html"), "w").write(pagina(s))
-    print(f"{len(SERVICIOS)} páginas en {raiz}")
+    sitemap_y_robots()
+    print(f"{len(SERVICIOS)} páginas en {raiz} + sitemap.xml y robots.txt")
 
 
 if __name__ == "__main__":
