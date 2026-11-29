@@ -138,3 +138,18 @@ label.plan .elegir::before { content: "○ "; }
 label.plan:has(input:checked) { border: 2px solid var(--ladera); background: color-mix(in srgb, var(--lima) 22%, var(--papel)); box-shadow: 0 6px 18px rgba(15, 81, 50, .18); }
 label.plan:has(input:checked) .elegir::before { content: "● "; }
 label.plan:has(input:checked) .elegir { color: var(--bosque); }
+/* Facturita: montaje fijo + una forma de mantenimiento (2026-11-29) */
+.factura { display: grid; gap: 10px; }
+.factura .fija { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; background: color-mix(in srgb, var(--lima) 22%, var(--papel)); border: 2px solid var(--ladera); border-radius: 16px; padding: 14px; }
+.factura .fija .chk { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--bosque); color: var(--sobre-bosque); font-weight: 700; }
+.factura .fija div { display: grid; gap: 2px; }
+.factura .fija small { font: 500 11.5px var(--dato); color: var(--tenue); text-transform: uppercase; letter-spacing: .04em; }
+.factura .fija b { font-size: 18px; } .factura .fija span { font-size: 13.5px; color: var(--tenue); }
+.factura .fija .v { font: 600 18px var(--dato); white-space: nowrap; }
+.fact-t { margin: 6px 0 0; font-weight: 600; }
+.planes.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 600px) { .planes.tres { grid-template-columns: 1fr; } }
+.factura.falta .planes.tres { outline: 3px dashed #d93025; outline-offset: 6px; border-radius: 16px; }
+.factura.falta .fact-t { color: #d93025; }
+.cuenta li.total b { font-size: 18px; }
+.boton.wa.bloq { background: color-mix(in srgb, #25d366 35%, var(--papel)); color: var(--tenue); cursor: not-allowed; }

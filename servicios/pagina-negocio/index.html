@@ -589,25 +589,48 @@
   <section><h2>Qué incluye</h2><ul class="incluye"><li>Diseño a la medida, para celular y computador</li><li>Productos o servicios con fotos</li><li>Horario que dice si estás abierto</li><li>Ubicación, reseñas y botón de WhatsApp</li><li>Lista para aparecer en Google</li></ul></section>
   
   <section><h2>Montaje y mantenimiento</h2>
-  <p class="plan-nota">Son dos pagos distintos. El <b>montaje</b> es el trabajo de dejarlo listo: se paga una sola vez (la mitad al empezar y la mitad al entregar). La <b>mensualidad</b> es lo que cuesta mantenerlo funcionando cada mes: el servidor de la página y un mantenimiento sencillo.</p>
-  <div class="planes">
-    <label class="plan"><input type="radio" name="opcion" value="Montaje + mes a mes"><small>Montaje · una sola vez</small><b>desde $330.000</b><span>Lo dejamos listo y te enseñamos a usarlo</span><em class="elegir">Elegir</em></label>
-    <label class="plan"><input type="radio" name="opcion" value="Mes a mes"><small>Mensualidad · mes a mes</small><b>desde $45.000<i>/mes</i></b><span>Se paga cada mes mientras lo uses</span><em class="elegir">Elegir</em></label>
-    <label class="plan"><input type="radio" name="opcion" value="Paquete 6 meses"><small>Paquete 6 meses · −10 %</small><b>desde $240.000</b><span>Equivale a ≈ $40.000/mes</span><em class="elegir">Elegir</em></label>
-    <label class="plan top"><input type="radio" name="opcion" value="Paquete 12 meses"><small>Paquete 12 meses · −15 %</small><b>desde $455.000</b><span>Equivale a ≈ $37.000/mes · el mejor precio</span><em class="elegir">Elegir</em></label>
+  <p class="plan-nota">Son dos pagos distintos. El <b>montaje</b> es el trabajo de dejarlo listo: se paga una sola vez (la mitad al empezar y la mitad al entregar). El <b>mantenimiento</b> es lo que cuesta tenerlo funcionando: el servidor de la página y un mantenimiento sencillo. Elige cómo quieres pagarlo y mira tu cuenta abajo.</p>
+  <div class="factura" data-montaje="330000">
+    <div class="fija"><span class="chk" aria-hidden="true">✓</span><div><small>Incluido · obligatorio · una sola vez</small><b>Montaje</b><span>Lo dejamos listo y te enseñamos a usarlo</span></div><b class="v">$330.000</b></div>
+    <p class="fact-t">+ Elige una forma de pagar el mantenimiento</p>
+    <div class="planes tres"><label class="plan"><input type="radio" name="opcion" value="mes a mes" data-valor="45000" data-linea="Mantenimiento · primer mes" data-nota="Después pagas $45.000 cada mes mientras lo uses."><small>Mes a mes</small><b>$45.000<i>/mes</i></b><span>Pagas cada mes mientras lo uses</span><em class="elegir">Elegir</em></label><label class="plan"><input type="radio" name="opcion" value="paquete 6 meses" data-valor="240000" data-linea="Mantenimiento · 6 meses (−10 %)" data-nota="Cubre 6 meses de mantenimiento; después renuevas o sigues mes a mes."><small>6 meses · −10 %</small><b>$240.000</b><span>Equivale a ≈ $40.000/mes</span><em class="elegir">Elegir</em></label><label class="plan top"><input type="radio" name="opcion" value="paquete 12 meses" data-valor="455000" data-linea="Mantenimiento · 12 meses (−15 %)" data-nota="Cubre 12 meses de mantenimiento; después renuevas o sigues mes a mes."><small>12 meses · −15 %</small><b>$455.000</b><span>Equivale a ≈ $37.000/mes · el mejor precio</span><em class="elegir">Elegir</em></label></div>
+    <ul class="desglose cuenta" aria-live="polite"><li><span>Montaje</span><b>$330.000</b></li><li id="f-man"><span>Mantenimiento · elige una opción</span><b>—</b></li><li class="total"><span>Total para empezar desde</span><b id="f-tot">—</b></li></ul>
+    <p class="plan-nota peque" id="f-nota">Elige una forma de pagar el mantenimiento para ver el total y poder enviarlo por WhatsApp.</p>
   </div>
   <h3 class="desg-t">¿En qué se va la mensualidad?</h3>
   <ul class="desglose"><li><span>Servidor y certificado de seguridad</span><b>$15.000</b></li><li><span>Mantenimiento: revisar que funcione y cambios pequeños</span><b>$30.000</b></li><li class="total"><span>Mensualidad desde</span><b>$45.000/mes</b></li></ul>
-  <p class="plan-nota peque">Valores aproximados por negocio. Si tu proyecto lleva más cosas, el precio puede subir: te lo decimos antes de empezar.</p></section>
-  <a class="boton wa" id="pedir" data-base="Hola, vi su página y me interesa: Página para tu negocio" data-tel="573006975454" href="https://wa.me/573006975454?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20me%20interesa%3A%20P%C3%A1gina%20para%20tu%20negocio" target="_blank" rel="noopener"><span>Pide el tuyo por WhatsApp<small id="elegido">Elige una opción arriba o escríbenos sin elegir</small></span><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg></a><script>
-document.querySelectorAll('input[name="opcion"]').forEach(function (r) {
-  r.addEventListener('change', function () {
-    var b = document.getElementById('pedir');
-    b.href = 'https://wa.me/' + b.dataset.tel + '?text=' + encodeURIComponent(b.dataset.base + ' · ' + r.value);
-    document.getElementById('elegido').textContent = 'Elegiste: ' + r.value + ' · toca para enviarlo';
-  });
+  <p class="plan-nota peque">Valores aproximados por negocio. Si tu proyecto lleva más cosas, el precio puede subir: te lo decimos antes de empezar.</p>
+</section><script>
+addEventListener('DOMContentLoaded', function () {
+  var f = document.querySelector('.factura'); if (!f) return;
+  var m = +f.dataset.montaje, b = document.getElementById('pedir'), base = b && b.href;
+  function fmt(n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  if (b) {
+    b.classList.add('bloq'); b.setAttribute('aria-disabled', 'true');
+    document.getElementById('elegido').textContent = 'Primero elige una forma de pagar el mantenimiento';
+    b.addEventListener('click', function (ev) {
+      if (b.classList.contains('bloq')) { ev.preventDefault(); f.classList.add('falta'); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+  }
+  function act() {
+    var r = f.querySelector('input[name="opcion"]:checked'); if (!r) return;
+    var v = +r.dataset.valor, t = m + v;
+    f.classList.remove('falta'); f.classList.add('lista');
+    document.querySelector('#f-man span').textContent = r.dataset.linea;
+    document.querySelector('#f-man b').textContent = fmt(v);
+    document.getElementById('f-tot').textContent = fmt(t);
+    document.getElementById('f-nota').textContent = r.dataset.nota;
+    var txt = 'Montaje ' + fmt(m) + ' + mantenimiento ' + r.value + ' ' + fmt(v) + ' · total desde ' + fmt(t);
+    if (b) {
+      b.classList.remove('bloq'); b.removeAttribute('aria-disabled');
+      b.href = 'https://wa.me/' + b.dataset.tel + '?text=' + encodeURIComponent(b.dataset.base + ' · ' + txt);
+      document.getElementById('elegido').textContent = txt + ' · toca para enviarlo';
+    }
+  }
+  f.addEventListener('change', act); act();
 });
 </script>
+  <a class="boton wa" id="pedir" data-base="Hola, vi su página y me interesa: Página para tu negocio" data-tel="573006975454" href="https://wa.me/573006975454?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20me%20interesa%3A%20P%C3%A1gina%20para%20tu%20negocio" target="_blank" rel="noopener"><span>Pide el tuyo por WhatsApp<small id="elegido">Elige una opción arriba o escríbenos sin elegir</small></span><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg></a>
   <nav class="otros" aria-label="Otros servicios"><h2>Otros servicios</h2><div><a href="../menu-qr/">Menú y catálogo QR</a><a href="../pagina-enlaces/">Página de enlaces con QR</a><a href="../bot-whatsapp/">Bot de WhatsApp</a><a href="../asistente-ia/">Asistente con IA</a><a href="../dropshippers/">Para dropshippers</a><a href="../google-maps/">Tu negocio en Google Maps</a><a href="../whatsapp-business/">WhatsApp Business bien montado</a><a href="../diseno-3d/">Diseño e impresión 3D</a></div></nav>
   <footer>Kalarca · Agencia publicitaria · Las muestras usan negocios inventados; los marcados «Cliente real» ya están en uso.</footer>
 </main>

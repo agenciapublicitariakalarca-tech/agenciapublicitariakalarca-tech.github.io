@@ -140,7 +140,7 @@ def contacto(s):
         return f'<a class="boton wa" href="{url}" target="_blank" rel="noopener"><span>Pide el tuyo por WhatsApp<small>Te respondemos al instante y te cotizamos sin compromiso</small></span>{WA_ICONO}</a>'
     return (f'<a class="boton wa" id="pedir" data-base="{e(base)}" data-tel="{WHATSAPP}" href="{url}" target="_blank" rel="noopener">'
             f'<span>Pide el tuyo por WhatsApp<small id="elegido">Elige una opción arriba o escríbenos sin elegir</small></span>{WA_ICONO}</a>'
-            """<script>
+            + ("" if s.get("plan") else """<script>
 document.querySelectorAll('input[name="opcion"]').forEach(function (r) {
   r.addEventListener('change', function () {
     var b = document.getElementById('pedir');
@@ -148,7 +148,7 @@ document.querySelectorAll('input[name="opcion"]').forEach(function (r) {
     document.getElementById('elegido').textContent = 'Elegiste: ' + r.value + ' · toca para enviarlo';
   });
 });
-</script>""")
+</script>"""))
 
 def flotante(s):
     url = e(enlace_wa(f"Hola, vi su página y me interesa: {s['nombre']}"))
@@ -179,6 +179,45 @@ def niveles(s):
   <div class="planes">{t}</div></section>'''
 
 
+FACTURA_JS = r"""<script>
+addEventListener('DOMContentLoaded', function () {
+  var f = document.querySelector('.factura'); if (!f) return;
+  var m = +f.dataset.montaje, b = document.getElementById('pedir'), base = b && b.href;
+  function fmt(n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  if (b) {
+    b.classList.add('bloq'); b.setAttribute('aria-disabled', 'true');
+    document.getElementById('elegido').textContent = 'Primero elige una forma de pagar el mantenimiento';
+    b.addEventListener('click', function (ev) {
+      if (b.classList.contains('bloq')) { ev.preventDefault(); f.classList.add('falta'); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+  }
+  function act() {
+    var r = f.querySelector('input[name="opcion"]:checked'); if (!r) return;
+    var v = +r.dataset.valor, t = m + v;
+    f.classList.remove('falta'); f.classList.add('lista');
+    document.querySelector('#f-man span').textContent = r.dataset.linea;
+    document.querySelector('#f-man b').textContent = fmt(v);
+    document.getElementById('f-tot').textContent = fmt(t);
+    document.getElementById('f-nota').textContent = r.dataset.nota;
+    var txt = 'Montaje ' + fmt(m) + ' + mantenimiento ' + r.value + ' ' + fmt(v) + ' · total desde ' + fmt(t);
+    if (b) {
+      b.classList.remove('bloq'); b.removeAttribute('aria-disabled');
+      b.href = 'https://wa.me/' + b.dataset.tel + '?text=' + encodeURIComponent(b.dataset.base + ' · ' + txt);
+      document.getElementById('elegido').textContent = txt + ' · toca para enviarlo';
+    }
+  }
+  f.addEventListener('change', act); act();
+});
+</script>"""
+
+
+def opcion_mant(nombre, titulo, valor, precio, detalle, linea, nota, marcada=False, top=False):
+    """Una forma de pagar el mantenimiento (se elige solo una). data-* alimenta la facturita."""
+    return (f'<label class="plan{" top" if top else ""}"><input type="radio" name="opcion" value="{e(nombre)}"{" checked" if marcada else ""}'
+            f' data-valor="{valor}" data-linea="{e(linea)}" data-nota="{e(nota)}">'
+            f'<small>{e(titulo)}</small><b>{precio}</b><span>{e(detalle)}</span><em class="elegir">Elegir</em></label>')
+
+
 def planes(s):
     if not s.get("plan"):
         return ""
@@ -186,17 +225,26 @@ def planes(s):
     assert sum(v for _, v in desglose) == mes, f"el desglose de {s['slug']} no suma la mensualidad"
     p6, p12 = paquete(mes, 6, .10), paquete(mes, 12, .15)
     filas = "".join(f'<li><span>{e(n)}</span><b>{pesos(v)}</b></li>' for n, v in desglose)
+    opciones = "".join([
+        opcion_mant("mes a mes", "Mes a mes", mes, f"{pesos(mes)}<i>/mes</i>", "Pagas cada mes mientras lo uses",
+                    "Mantenimiento · primer mes", f"Después pagas {pesos(mes)} cada mes mientras lo uses."),
+        opcion_mant("paquete 6 meses", "6 meses · −10 %", p6, pesos(p6), f"Equivale a ≈ {pesos(p6 // 6 // 1000 * 1000)}/mes",
+                    "Mantenimiento · 6 meses (−10 %)", "Cubre 6 meses de mantenimiento; después renuevas o sigues mes a mes."),
+        opcion_mant("paquete 12 meses", "12 meses · −15 %", p12, pesos(p12), f"Equivale a ≈ {pesos(p12 // 12 // 1000 * 1000)}/mes · el mejor precio",
+                    "Mantenimiento · 12 meses (−15 %)", "Cubre 12 meses de mantenimiento; después renuevas o sigues mes a mes.", top=True)])
     return f'''<section><h2>Montaje y mantenimiento</h2>
-  <p class="plan-nota">Son dos pagos distintos. El <b>montaje</b> es el trabajo de dejarlo listo: se paga una sola vez (la mitad al empezar y la mitad al entregar). La <b>mensualidad</b> es lo que cuesta mantenerlo funcionando cada mes: {e(cubre[0].lower() + cubre[1:])}.</p>
-  <div class="planes">
-    {tarjeta(s, "Montaje + mes a mes", "Montaje · una sola vez", f"desde {pesos(montaje)}", "Lo dejamos listo y te enseñamos a usarlo")}
-    {tarjeta(s, "Mes a mes", "Mensualidad · mes a mes", f"desde {pesos(mes)}<i>/mes</i>", "Se paga cada mes mientras lo uses")}
-    {tarjeta(s, "Paquete 6 meses", "Paquete 6 meses · −10 %", f"desde {pesos(p6)}", f"Equivale a ≈ {pesos(p6 // 6 // 1000 * 1000)}/mes")}
-    {tarjeta(s, "Paquete 12 meses", "Paquete 12 meses · −15 %", f"desde {pesos(p12)}", f"Equivale a ≈ {pesos(p12 // 12 // 1000 * 1000)}/mes · el mejor precio", top=True)}
+  <p class="plan-nota">Son dos pagos distintos. El <b>montaje</b> es el trabajo de dejarlo listo: se paga una sola vez (la mitad al empezar y la mitad al entregar). El <b>mantenimiento</b> es lo que cuesta tenerlo funcionando: {e(cubre[0].lower() + cubre[1:])}. Elige cómo quieres pagarlo y mira tu cuenta abajo.</p>
+  <div class="factura" data-montaje="{montaje}">
+    <div class="fija"><span class="chk" aria-hidden="true">✓</span><div><small>Incluido · obligatorio · una sola vez</small><b>Montaje</b><span>Lo dejamos listo y te enseñamos a usarlo</span></div><b class="v">{pesos(montaje)}</b></div>
+    <p class="fact-t">+ Elige una forma de pagar el mantenimiento</p>
+    <div class="planes tres">{opciones}</div>
+    <ul class="desglose cuenta" aria-live="polite"><li><span>Montaje</span><b>{pesos(montaje)}</b></li><li id="f-man"><span>Mantenimiento · elige una opción</span><b>—</b></li><li class="total"><span>Total para empezar desde</span><b id="f-tot">—</b></li></ul>
+    <p class="plan-nota peque" id="f-nota">Elige una forma de pagar el mantenimiento para ver el total y poder enviarlo por WhatsApp.</p>
   </div>
   <h3 class="desg-t">¿En qué se va la mensualidad?</h3>
   <ul class="desglose">{filas}<li class="total"><span>Mensualidad desde</span><b>{pesos(mes)}/mes</b></li></ul>
-  <p class="plan-nota peque">Valores aproximados por negocio. Si tu proyecto lleva más cosas, el precio puede subir: te lo decimos antes de empezar.</p></section>'''
+  <p class="plan-nota peque">Valores aproximados por negocio. Si tu proyecto lleva más cosas, el precio puede subir: te lo decimos antes de empezar.</p>
+</section>''' + FACTURA_JS
 
 
 def _precio(desde):
