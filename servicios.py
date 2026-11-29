@@ -81,7 +81,7 @@ SERVICIOS = [
    "ejemplos": [("Página de producto", "Licuadora Brisa: llena el formulario de pedido.", "dropi-producto"),
                 ("Bot de confirmación", "Haz de compradora y mira el tablero.", "dropi-confirmacion")],
    "entrega": "5 a 10 días"},
-  {"slug": "google-maps", "desde": '$330.000', "nombre": "Tu negocio en Google Maps",
+  {"slug": "google-maps", "desde": '$220.000', "nombre": "Tu negocio en Google Maps",
    "gancho": "Que te encuentren cuando buscan «cerca de mí», con fotos, horario y botón de WhatsApp.",
    "para": ["Negocios con local", "Negocios que van a domicilio", "Quien no aparece en Google", "Quien tiene un perfil viejo o sin fotos"],
    "pasos": [("Revisamos si ya existes", "Si tu negocio ya aparece, lo reclamamos; si no, lo creamos."),
