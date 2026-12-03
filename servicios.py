@@ -16,26 +16,25 @@ def enlace_wa(texto):
 e = html.escape
 
 CLIENTES = {"chaparral-travel": os.path.join(BASE, "..", "entregas", "clientes", "chaparral-travel"),
-            "proex-carnicos": os.path.join(BASE, "..", "..", "proex-carnicos")}   # clientes reales (no muestras)
+            "proex-carnicos": os.path.join(BASE, "..", "..", "proex-carnicos")}   # marcas aliadas reales (no muestras)
 
 def m(carpeta):
     if carpeta in CLIENTES:
-        return f"{SITIO}/clientes/{carpeta}/"
+        return f"{SITIO}/marcas-aliadas/{carpeta}/"
     return f"{SITIO}/muestras/{carpeta}/"
 
 SERVICIOS = [
-  {"slug": "menu-qr", "desde": '$150.000', "nombre": "Menú y catálogo QR",
+  {"slug": "menu-qr", "desde": '$95.000', "nombre": "Menú y catálogo QR",
    "gancho": "Tus clientes apuntan la cámara y ven tus productos con fotos y precios.",
    "para": ["Restaurantes y cafeterías", "Panaderías y comidas rápidas", "Tiendas con catálogo", "Talleres y peluquerías con lista de precios"],
    "pasos": [("Nos mandas tu lista", "Productos, precios y fotos; si no tienes fotos, te decimos cómo tomarlas con el celular."),
              ("Lo armamos con tu marca", "Tus colores, tu logo, categorías y botón para pedir por WhatsApp."),
              ("Te entregamos el QR", "Listo para imprimir en las mesas, el mostrador o la vitrina.")],
    "incluye": ["Menú o catálogo por categorías", "Carrito que arma el pedido con el total", "Productos agotados ocultables", "Pedido directo a tu WhatsApp", "Código QR y tarjeta para imprimir", "Cambios de precios del primer mes"],
-   "niveles": [("Básico", 150000, "Tu menú con carrito: eligen los productos y te llega el pedido con el total por WhatsApp · lo básico de tu negocio (logo, horario, dirección y WhatsApp) · QR y tarjeta para imprimir", "Como La Sazón de Casa"),
+   "niveles": [("Básico", 95000, "Tu menú con carrito: eligen los productos y te llega el pedido con el total por WhatsApp · lo básico de tu negocio (logo, horario, dirección y WhatsApp) · QR y tarjeta para imprimir", "Como La Sazón de Casa"),
                ("Completo", 250000, "Todo lo del básico + más cosas a tu gusto: fotos y galerías, secciones, redes, mapa y lo que tu negocio necesite · QR con tu logo al centro", "Como Chaparral Travel")],
-   "ejemplos": [("PROEX Cárnicos", "Cliente real · catálogo de carnes tipo libro: pasas las hojas, eliges los cortes y el pedido llega con el total a su WhatsApp.", "proex-carnicos"),
-                ("La Sazón de Casa", "Nivel Básico · menú con carrito: toca + y se arma el pedido con el total.", "menu-qr")],
-   "entrega": "2 a 3 días"},
+   "ejemplos": [("PROEX Cárnicos", "Marca aliada · catálogo de carnes tipo libro: pasas las hojas, eliges los cortes y el pedido llega con el total a su WhatsApp.", "proex-carnicos"),
+                ("La Sazón de Casa", "Nivel Básico · menú con carrito: toca + y se arma el pedido con el total.", "menu-qr")]},
   {"slug": "pagina-enlaces", "desde": '$85.000', "nombre": "Página de enlaces con QR",
    "gancho": "Un solo link con tu WhatsApp, tus redes, tu ubicación y tus precios. Para la bio y para el mostrador.",
    "para": ["Barberías, salones y uñas", "Emprendimientos que venden por redes", "Panaderías, tiendas y restaurantes", "Profesionales independientes"],
@@ -47,8 +46,7 @@ SERVICIOS = [
                ("Completa", 150000, "Todo lo de la básica + secciones con fotos y galerías · reservas por WhatsApp · QR con tu logo al centro", "Como Chaparral Travel")],
    "ejemplos": [("Chaparral Travel", "Nivel Completa · turismo de aventura: planes con galerías, reservas por WhatsApp y QR con su logo.", "chaparral-travel"),
                 ("Barbería Filo", "Con agenda: eliges servicio, día y hora.", "enlaces-barberia"),
-                ("Panadería El Trigal", "Sencilla y clara, con precios.", "enlaces-panaderia")],
-   "entrega": "1 a 2 días"},
+                ("Panadería El Trigal", "Sencilla y clara, con precios.", "enlaces-panaderia")]},
   {"slug": "pagina-negocio", "desde": '$330.000', "dominio": (60000, 130000), "plan": (330000, 45000, "El servidor de la página y un mantenimiento sencillo", [("Servidor y certificado de seguridad", 15000), ("Mantenimiento: revisar que funcione y cambios pequeños", 30000)]), "nombre": "Página para tu negocio",
    "gancho": "Tu propia dirección en internet: que te encuentren en Google y te escriban.",
    "para": ["Ferreterías y almacenes", "Empresas de servicios", "Talleres y fábricas pequeñas", "Cualquier negocio que quiera verse serio"],
@@ -56,8 +54,7 @@ SERVICIOS = [
              ("Diseñamos y escribimos", "Textos claros, tus fotos, tus productos y tus datos."),
              ("Publicamos y te enseñamos", "Lista para Google y para compartir en redes.")],
    "incluye": ["Diseño a la medida, para celular y computador", "Productos o servicios con fotos", "Horario que dice si estás abierto", "Ubicación, reseñas y botón de WhatsApp", "Lista para aparecer en Google"],
-   "ejemplos": [("Ferretería La Cumbre", "Precios del día, horario real, ubicación y reseñas.", "pagina-ferreteria")],
-   "entrega": "5 a 7 días"},
+   "ejemplos": [("Ferretería La Cumbre", "Precios del día, horario real, ubicación y reseñas.", "pagina-ferreteria")]},
   {"slug": "bot-whatsapp", "desde": '$95.000/mes', "plan": (350000, 95000, "El servidor, el número conectado y un mantenimiento sencillo", [("Servidor y base de datos", 20000), ("Conexión oficial con WhatsApp", 10000), ("Mantenimiento y soporte por chat", 65000)]), "nombre": "Bot de WhatsApp",
    "gancho": "Responde al instante, muestra tu menú, toma el pedido y te lo deja listo para confirmar.",
    "para": ["Domicilios y comidas", "Tiendas con muchos mensajes", "Negocios que atienden de noche", "Quien repite «precio?» todo el día"],
@@ -65,8 +62,7 @@ SERVICIOS = [
              ("Armamos la conversación", "Botones, menú, cálculo del total y del domicilio."),
              ("Lo conectamos y lo probamos", "Te enseñamos a verlo funcionando y a ajustar respuestas.")],
    "incluye": ["Respuestas automáticas 24 horas", "Menú con botones", "Toma de pedidos con total y domicilio", "Aviso cuando hay un pedido nuevo", "Ajustes del primer mes"],
-   "ejemplos": [("Pizzería Don Leo", "Mira la conversación mientras el bot escribe.", "bot-chat")],
-   "entrega": "7 a 10 días"},
+   "ejemplos": [("Pizzería Don Leo", "Mira la conversación mientras el bot escribe.", "bot-chat")]},
   {"slug": "asistente-ia", "desde": "$145.000/mes", "plan": (425000, 145000, "El servidor, la IA, el número conectado y un mantenimiento sencillo", [("Servidor y base de datos", 20000), ("Conexión oficial con WhatsApp", 10000), ("Uso de la inteligencia artificial", 25000), ("Mantenimiento y soporte por chat", 90000)]), "nombre": "Asistente con IA",
    "gancho": "Un asistente que entiende lo que tus clientes escriben con sus palabras y les responde como lo harías tú.",
    "para": ["Negocios con muchas preguntas distintas", "Clínicas, academias e inmobiliarias", "Tiendas con catálogos grandes", "Quien quiere atender 24 horas sin contratar"],
@@ -74,7 +70,7 @@ SERVICIOS = [
              ("Lo entrenamos con tu negocio", "Responde solo con tu información y te avisa cuando algo necesita a una persona."),
              ("Lo conectamos y lo afinamos", "En WhatsApp o en tu página; revisamos sus respuestas el primer mes.")],
    "incluye": ["Respuestas en lenguaje natural, 24 horas", "Entrenado solo con la información de tu negocio", "Paso a una persona cuando hace falta", "Resumen de lo que más preguntan", "Ajustes del primer mes"],
-   "ejemplos": [], "visual": "asistente", "entrega": "10 a 15 días"},
+   "ejemplos": [], "visual": "asistente"},
   {"slug": "dropshippers", "desde": None, "nombre": "Para dropshippers",
    "gancho": "Página de producto que convence y bot que confirma cada pedido antes del despacho.",
    "para": ["Dropshippers de Dropi u otras plataformas", "Tiendas que venden contraentrega", "Quien pierde plata en devoluciones", "Quien vende por anuncios en Meta o TikTok"],
@@ -83,16 +79,15 @@ SERVICIOS = [
              ("Despachas solo lo confirmado", "Menos devoluciones, direcciones corregidas y un tablero de pedidos.")],
    "incluye": ["Página de un producto con formulario contraentrega", "Bot que confirma, corrige la dirección o detecta cancelaciones", "Tablero de pedidos del día", "Mensajes con tu marca"],
    "ejemplos": [("Página de producto", "Licuadora Brisa: llena el formulario de pedido.", "dropi-producto"),
-                ("Bot de confirmación", "Haz de compradora y mira el tablero.", "dropi-confirmacion")],
-   "entrega": "5 a 10 días"},
-  {"slug": "google-maps", "desde": '$220.000', "nombre": "Tu negocio en Google Maps",
+                ("Bot de confirmación", "Haz de compradora y mira el tablero.", "dropi-confirmacion")]},
+  {"slug": "google-maps", "desde": '$150.000', "nombre": "Tu negocio en Google Maps",
    "gancho": "Que te encuentren cuando buscan «cerca de mí», con fotos, horario y botón de WhatsApp.",
    "para": ["Negocios con local", "Negocios que van a domicilio", "Quien no aparece en Google", "Quien tiene un perfil viejo o sin fotos"],
    "pasos": [("Revisamos si ya existes", "Si tu negocio ya aparece, lo reclamamos; si no, lo creamos."),
              ("Lo dejamos completo", "Categoría, horario, fotos, descripción y botón de WhatsApp."),
              ("Te guiamos en la verificación", "Google le pide al dueño un video o un código; te acompañamos por videollamada.")],
    "incluye": ["Perfil creado o reclamado", "Fotos, horario y descripción", "Botón de llamada y WhatsApp", "Guía para pedir reseñas"],
-   "ejemplos": [("Panadería El Trigal", "Toca «Antes» y «Después» para ver la diferencia.", "perfil-maps")], "visual": "maps", "entrega": "2 a 3 días más la verificación de Google"},
+   "ejemplos": [("Panadería El Trigal", "Toca «Antes» y «Después» para ver la diferencia.", "perfil-maps")], "visual": "maps"},
   {"slug": "whatsapp-business", "desde": '$110.000', "nombre": "WhatsApp Business bien montado",
    "gancho": "Catálogo, mensaje de bienvenida y respuestas rápidas: que tu WhatsApp venda solo.",
    "para": ["Quien vende por WhatsApp", "Emprendimientos que empiezan", "Negocios que escriben lo mismo todo el día", "Quien atiende desde el celular"],
@@ -100,7 +95,7 @@ SERVICIOS = [
              ("Lo configuramos contigo", "Por videollamada o con una guía paso a paso."),
              ("Te enseñamos a usarlo", "Etiquetas, respuestas rápidas y catálogo.")],
    "incluye": ["Perfil de empresa con horario y dirección", "Catálogo con fotos y precios", "Mensajes de bienvenida y ausencia", "Respuestas rápidas"],
-   "ejemplos": [("Lucía Accesorios", "Perfil, catálogo, bienvenida automática y respuestas rápidas.", "whatsapp-business")], "visual": "whatsapp", "entrega": "1 día"},
+   "ejemplos": [("Lucía Accesorios", "Perfil, catálogo, bienvenida automática y respuestas rápidas.", "whatsapp-business")], "visual": "whatsapp"},
   {"slug": "diseno-3d", "desde": '$12.000', "nombre": "Diseño e impresión 3D",
    "gancho": "La pieza que ya no se consigue: la diseñamos, la imprimimos y te la enviamos.",
    "para": ["Repuestos de electrodomésticos", "Perillas, tapas, clips y soportes", "Prototipos y piezas a medida", "Llaveros, letreros y regalos con logo"],
@@ -108,7 +103,7 @@ SERVICIOS = [
              ("La diseñamos y te cotizamos", "Elegimos el material según el uso: PLA, PETG o ABS."),
              ("La imprimimos y la enviamos", "A cualquier ciudad de Colombia.")],
    "incluye": ["Repuestos pequeños desde $25.000", "Piezas resistentes (engranajes, carcasas) desde $45.000", "Llaveros, figuras y letreros con logo desde $12.000", "Diseño a partir de la pieza rota o de fotos", "Envío a toda Colombia"],
-   "ejemplos": [("Taller 3D", "Piezas reales que hemos diseñado y formulario para cotizar.", "taller-3d")], "visual": "ficha3d", "entrega": "2 a 4 días más el envío"},
+   "ejemplos": [("Taller 3D", "Piezas reales que hemos diseñado y formulario para cotizar.", "taller-3d")], "visual": "ficha3d"},
 ]
 
 VISUALES = {
@@ -312,7 +307,7 @@ def sitemap_y_robots():
     import datetime
     hoy = datetime.date.today().isoformat()
     urls = [(SITIO + "/", "1.0")] + [(f"{SITIO}/servicios/{x['slug']}/", "0.8") for x in SERVICIOS] + [
-        (SITIO + "/muestras/", "0.7"), (SITIO + "/clientes/chaparral-travel/", "0.6"), (SITIO + "/clientes/proex-carnicos/", "0.6"), (SITIO + "/privacidad/", "0.2")]
+        (SITIO + "/muestras/", "0.7"), (SITIO + "/marcas-aliadas/chaparral-travel/", "0.6"), (SITIO + "/marcas-aliadas/proex-carnicos/", "0.6"), (SITIO + "/privacidad/", "0.2")]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n"
     open(os.path.join(BASE, "sitemap.xml"), "w").write(xml)
@@ -323,7 +318,7 @@ def pagina(s):
     otros = "".join(f'<a href="../{o["slug"]}/">{e(o["nombre"])}</a>' for o in SERVICIOS if o["slug"] != s["slug"])
     if s["ejemplos"]:
         ej = "".join(f'''<article class="ej"><a class="cap" href="{m(c)}" target="_blank" rel="noopener"><img src="{c}.png" alt="Captura de {e(n)}" loading="lazy"></a>
-<div class="ejt">{'<span class="sello">Cliente real</span>' if c in CLIENTES else ''}<b>{e(n)}</b><span>{e(d)}</span><a class="qr" href="{m(c)}" target="_blank" rel="noopener" aria-label="Abrir {e(n)}">{f'<img src="{c}-qr.png" alt="Código QR de {e(n)} con su logo">' if c in CLIENTES else qr_svg(m(c))}</a>
+<div class="ejt">{'<span class="sello">Marca aliada</span>' if c in CLIENTES else ''}<b>{e(n)}</b><span>{e(d)}</span><a class="qr" href="{m(c)}" target="_blank" rel="noopener" aria-label="Abrir {e(n)}">{f'<img src="{c}-qr.png" alt="Código QR de {e(n)} con su logo">' if c in CLIENTES else qr_svg(m(c))}</a>
 <small>Toca el código (o escanéalo desde otro celular) para abrir {'su página' if c in CLIENTES else 'la muestra'}</small></div></article>''' for n, d, c in s["ejemplos"])
         ejemplos = f'<section><h2>Pruébalo</h2><div class="ejs">{ej}</div></section>'
     else:
@@ -340,7 +335,7 @@ def pagina(s):
 <main class="hoja">
   <a class="marca" href="../../"><img src="../../kalarca.svg" alt=""><span>kalarca</span></a>
   <header><small class="eti">SERVICIO</small><h1>{e(s["nombre"])}</h1><p class="gancho">{e(s["gancho"])}</p>
-    <div class="datos">{f'<span class="desde">Desde {e(s["desde"])}</span>' if s.get("desde") else '<span class="desde">Pregunta tu precio</span>'}<span>Toda Colombia</span><span>A distancia</span><span>Entrega: {e(s["entrega"])}</span></div>
+    <div class="datos">{f'<span class="desde">Desde {e(s["desde"])}</span>' if s.get("desde") else '<span class="desde">Pregunta tu precio</span>'}<span>Toda Colombia</span><span>A distancia</span><span>Listo de un día para otro, según lo que lleve</span></div>
     <p class="intriga">{"El precio final depende de lo que necesites. " if s.get("desde") else ""}Pregúntanos por el tuyo: te lo decimos sin compromiso.</p></header>
   {ejemplos}
   <section><h2>Para quién es</h2><ul class="para">{"".join(f"<li>{e(x)}</li>" for x in s["para"])}</ul></section>
@@ -351,7 +346,7 @@ def pagina(s):
   {contacto(s)}
   {desglose_mes(s)}
   <nav class="otros" aria-label="Otros servicios"><h2>Otros servicios</h2><div>{otros}</div></nav>
-  <footer>Kalarca · Agencia publicitaria · Las muestras usan negocios inventados; los marcados «Cliente real» ya están en uso.</footer>
+  <footer>Kalarca · Agencia publicitaria · Las muestras usan negocios inventados; los marcados «Marca aliada» ya están en uso.</footer>
 </main>
 </body></html>
 '''
