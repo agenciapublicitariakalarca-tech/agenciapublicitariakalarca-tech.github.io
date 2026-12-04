@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arma tu paquete · Kalarca</title>
-<meta name="description" content="Elige dos o más servicios (menú QR, páginas, bot o asistente con IA), mira el total al instante y te regalamos WhatsApp Business y tu negocio en Google Maps.">
+<meta name="description" content="Elige los servicios que necesita tu negocio (menú QR, páginas, tienda, bot, asistente, logo, redes o publicidad) y mira el total al instante.">
 <link rel="canonical" href="https://kalarca.com/paquetes/">
 <meta property="og:title" content="Arma tu paquete · Kalarca">
-<meta property="og:description" content="Elige tus servicios, mira el total y llévate de regalo WhatsApp Business y Google Maps.">
+<meta property="og:description" content="Elige tus servicios y mira el total al instante.">
 <meta property="og:image" content="https://kalarca.com/og.png"><meta property="og:url" content="https://kalarca.com/paquetes/"><meta property="og:type" content="website">
 <meta name="theme-color" content="#2f8f5b">
 <link rel="icon" href="../favicon.png">
@@ -37,7 +37,7 @@
   .regalos li { display: grid; padding-left: 30px; position: relative; opacity: .55; transition: opacity .2s; }
   .regalos.ok li { opacity: 1; }
   .regalos li::before { content: "🔒"; position: absolute; left: 0; top: 0; }
-  .regalos.ok li::before { content: "🎁"; }
+  .regalos.ok li::before { content: "✓"; color: var(--ladera); font-weight: 700; }
   .regalos li span { font-size: 14px; color: var(--tenue); }
   .regalos .estado { margin: 0; font-weight: 600; color: var(--ladera); }
 
@@ -56,19 +56,20 @@
 <main class="hoja">
   <a class="marca" href="../"><img src="../kalarca.svg" alt=""><span>kalarca</span></a>
   <header><small class="eti">PAQUETES</small><h1>Arma tu paquete</h1>
-    <p class="gancho">Elige lo que tu negocio necesita. Con dos o más servicios te regalamos WhatsApp Business y Google Maps.</p>
+    <p class="gancho">Elige lo que tu negocio necesita y mira el total al instante.</p>
     <div class="datos"><span>Toda Colombia</span><span>A distancia</span><span>Pagas el 50 % al empezar</span></div></header>
 
   <section><h2>1 · Elige tus servicios</h2><div class="lista" id="lista"></div></section>
 
-  <section><h2>2 · Tus regalos</h2>
-    <div class="regalos" id="regalos">
-      <p class="estado" id="r-estado">Elige dos servicios para desbloquearlos.</p>
+  <section><h2>2 · Suma extras <small style="letter-spacing:0;text-transform:none">(opcional)</small></h2><div class="lista" id="extras"></div></section>
+
+  <section id="incluido" hidden><h2>Tu paquete también incluye</h2>
+    <div class="regalos ok">
       <ul><li><b>WhatsApp Business bien montado</b><span>Catálogo con fotos y precios, bienvenida y respuestas rápidas.</span></li>
         <li><b>Tu negocio en Google Maps</b><span>Perfil con fotos, horario, ubicación y botón de WhatsApp.</span></li></ul>
     </div></section>
 
-  <p class="nota">Son precios de partida («desde»): el valor final depende de lo que lleve tu negocio y te lo confirmamos por WhatsApp antes de empezar. El mantenimiento mensual del bot, el asistente y la página se paga aparte.</p>
+  <p class="nota">Son precios de partida («desde»): el valor final depende de lo que lleve tu negocio y te lo confirmamos por WhatsApp antes de empezar. Lo mensual (mantenimiento, redes, publicidad o plan de cambios) se paga cada mes; la inversión en anuncios y los envíos van aparte.</p>
   <footer>Kalarca · Agencia publicitaria</footer>
 </main>
 
@@ -90,19 +91,36 @@ const SERVICIOS = [
     ops: [{ n: 'Sí la quiero', v: 330000, mes: 45000, wa: 'Página para tu negocio' }] },
   { id: 'robot', nombre: 'Bot o asistente de WhatsApp', url: '../servicios/bot-whatsapp/', txt: 'Responde al instante a cualquier hora. El asistente con IA entiende lo que escriben y responde como tú.',
     ops: [{ n: 'Bot', v: 350000, mes: 95000, wa: 'Bot de WhatsApp' }, { n: 'Asistente con IA', v: 425000, mes: 145000, wa: 'Asistente con IA' }] },
+  { id: 'tienda', nombre: 'Tienda en línea', url: '../servicios/tienda-online/', txt: 'Carrito, pagos con tarjeta, PSE o Nequi y envíos. La plataforma (desde $33.900/mes) la pagas tú.',
+    ops: [{ n: 'Sí la quiero', v: 450000, wa: 'Tienda en línea' }] },
+  { id: 'logo', nombre: 'Logo para tu negocio', url: '../servicios/logo/', txt: 'Dos propuestas, una ronda de cambios y archivos para imprimir y para redes.',
+    ops: [{ n: 'Sí lo quiero', v: 100000, wa: 'Logo para tu negocio' }] },
+  { id: 'redes', nombre: 'Manejo de redes sociales', url: '../servicios/redes-sociales/', txt: '8 publicaciones al mes (4 reels y 4 imágenes) con textos y tu marca.',
+    ops: [{ n: 'Sí lo quiero', v: 0, mes: 350000, wa: 'Manejo de redes sociales' }] },
+  { id: 'publi', nombre: 'Publicidad en Facebook e Instagram', url: '../servicios/publicidad-redes/', txt: 'Anuncios que llevan a la gente de tu ciudad a tu WhatsApp. Lo que inviertes en anuncios va aparte.',
+    ops: [{ n: 'Sí la quiero', v: 0, mes: 180000, wa: 'Publicidad en Facebook e Instagram' }] },
+  // Extras: suman al total pero no cuentan como servicio principal (no agregan WhatsApp Business ni Maps).
+  { id: 'resenas', extra: true, nombre: 'Placa de reseñas para Google', url: '../servicios/resenas-google/', txt: 'La tocan con el celular o escanean el QR y te dejan su reseña. Envío aparte.',
+    ops: [{ n: '1 placa', v: 45000, wa: 'Placa de reseñas para Google (1)' }, { n: '2 placas', v: 80000, wa: 'Placa de reseñas para Google (2)' }] },
+  { id: 'stickers', extra: true, nombre: 'Stickers y vinilos', url: '../servicios/stickers-vinilos/', txt: 'QR para las mesas o vinilo para la vitrina con tu marca. Envío aparte.',
+    ops: [{ n: '10 QR para mesas', v: 25000, wa: 'Stickers y vinilos (10 QR para mesas)' }, { n: 'Vinilo de vitrina', v: 45000, wa: 'Stickers y vinilos (vinilo de vitrina)' }] },
+  { id: 'cambios', extra: true, nombre: 'Plan de cambios mensual', url: '../servicios/plan-cambios/', txt: 'Cambia precios, productos y fotos cuando quieras, sin pagar cada cambio.',
+    ops: [{ n: 'Sí lo quiero', v: 0, mes: 30000, wa: 'Plan de cambios mensual' }] },
+  { id: 'dominio', extra: true, nombre: 'Dominio y correo de tu negocio', url: '../servicios/dominio-correo/', txt: 'tunegocio.com y ventas@tunegocio.com por un año.',
+    ops: [{ n: 'Sí lo quiero', v: 120000, wa: 'Dominio y correo de tu negocio' }] },
 ];
 const pesos = (n) => '$' + n.toLocaleString('es-CO');
 const elegido = {};
-const lista = document.getElementById('lista');
+const lista = document.getElementById('lista'), extras = document.getElementById('extras');
 for (const s of SERVICIOS) {
   const el = document.createElement('article');
   el.className = 'srv';
-  el.innerHTML = `<div class="srv-t"><b>${s.nombre}</b><a href="${s.url}">ver ejemplo →</a></div><p>${s.txt}</p><div class="ops"></div>`;
+  el.innerHTML = `<div class="srv-t"><b>${s.nombre}</b><a href="${s.url}">ver más →</a></div><p>${s.txt}</p><div class="ops"></div>`;
   const ops = el.querySelector('.ops');
   s.ops.forEach((o, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'op'; b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = `${o.n}<small>desde ${pesos(o.v)}${o.mes ? ` + ${pesos(o.mes)}/mes` : ''}</small>`;
+    b.innerHTML = `${o.n}<small>${o.v ? `desde ${pesos(o.v)}` : ''}${o.v && o.mes ? ' + ' : ''}${o.mes ? `${o.v ? '' : 'desde '}${pesos(o.mes)}/mes` : ''}</small>`;
     b.onclick = () => {
       elegido[s.id] = elegido[s.id] === i ? undefined : i;   // tocar otra vez lo quita
       ops.querySelectorAll('.op').forEach((x, j) => x.setAttribute('aria-pressed', String(elegido[s.id] === j)));
@@ -111,22 +129,22 @@ for (const s of SERVICIOS) {
     };
     ops.appendChild(b);
   });
-  lista.appendChild(el);
+  (s.extra ? extras : lista).appendChild(el);
 }
 function pintar() {
-  const sel = SERVICIOS.filter((s) => elegido[s.id] !== undefined).map((s) => s.ops[elegido[s.id]]);
+  const elegidos = SERVICIOS.filter((s) => elegido[s.id] !== undefined);
+  const sel = elegidos.map((s) => s.ops[elegido[s.id]]);
+  const principales = elegidos.filter((s) => !s.extra).length;
   const total = sel.reduce((a, o) => a + o.v, 0), mes = sel.reduce((a, o) => a + (o.mes || 0), 0);
-  const regalo = sel.length >= 2;
-  document.getElementById('regalos').classList.toggle('ok', regalo);
-  document.getElementById('r-estado').textContent = regalo ? '¡Desbloqueados! Van de regalo en tu paquete 🎉'
-    : sel.length === 1 ? 'Agrega un servicio más y son tuyos.' : 'Elige dos servicios para desbloquearlos.';
-  document.getElementById('t-cuantos').textContent = sel.length ? `${sel.length} SERVICIO${sel.length > 1 ? 'S' : ''}${regalo ? ' + 2 REGALOS' : ''} · DESDE` : 'TU PAQUETE';
+  const regalo = principales >= 2;
+  document.getElementById('incluido').hidden = !regalo;   // se agrega solo con 2+ principales, sin anunciarlo antes
+  document.getElementById('t-cuantos').textContent = sel.length ? `${sel.length} SERVICIO${sel.length > 1 ? 'S' : ''} · DESDE` : 'TU PAQUETE';
   document.getElementById('t-total').textContent = pesos(total);
   document.getElementById('t-mes').textContent = mes ? `+ ${pesos(mes)}/mes` : '';
   const btn = document.getElementById('enviar');
   btn.setAttribute('aria-disabled', String(!sel.length));
   const texto = `Hola, vi su página y quiero armar un paquete: ${sel.map((o) => o.wa).join(' + ')}.` +
-    (regalo ? ' Regalo: WhatsApp Business + Google Maps.' : '') + ` Total desde ${pesos(total)}${mes ? ` + ${pesos(mes)}/mes` : ''}.`;
+    (regalo ? ' Incluye WhatsApp Business + Google Maps.' : '') + ` Total desde ${pesos(total)}${mes ? ` + ${pesos(mes)}/mes` : ''}.`;
   btn.href = sel.length ? 'https://wa.me/573006975454?text=' + encodeURIComponent(texto) : '#';
 }
 pintar();

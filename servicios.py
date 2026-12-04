@@ -87,6 +87,71 @@ SERVICIOS = [
    "incluye": ["Página de un producto con formulario contraentrega", "Bot que confirma, corrige la dirección o detecta cancelaciones", "Tablero de pedidos del día", "Mensajes con tu marca"],
    "ejemplos": [("Página de producto", "Licuadora Brisa: llena el formulario de pedido.", "dropi-producto"),
                 ("Bot de confirmación", "Haz de compradora y mira el tablero.", "dropi-confirmacion")]},
+  # ── Nuevos (decisión del usuario 2026-12-03: «agrega todo») ──
+  {"slug": "resenas-google", "desde": '$45.000', "nombre": "Placa de reseñas para Google",
+   "gancho": "Tus clientes acercan el celular o escanean el QR y te dejan 5 estrellas en Google sin buscarte.",
+   "para": ["Restaurantes y cafeterías", "Barberías, salones y spas", "Hoteles y turismo", "Cualquier negocio que atienda en persona"],
+   "pasos": [("Nos mandas tu logo", "Y el nombre de tu negocio en Google Maps (si no estás, te lo creamos en un paquete)."),
+             ("Diseñamos e imprimimos la placa", "Con tu logo, el QR y un chip NFC adentro: se toca con el celular y abre tus reseñas."),
+             ("Te la enviamos", "Lista para el mostrador, la caja o la mesa. El envío va aparte.")],
+   "incluye": ["Placa con tu logo y colores", "Código QR y chip NFC que abren tus reseñas", "Link directo a «Escribir una reseña»", "Placas adicionales desde $35.000", "Envío a toda Colombia (aparte)"],
+   "ejemplos": [], "visual": "resenas"},
+  {"slug": "stickers-vinilos", "desde": '$25.000', "nombre": "Stickers y vinilos",
+   "gancho": "QR para las mesas, horario en la vitrina y «Pide por WhatsApp» en la puerta: que se vea y se use.",
+   "para": ["Restaurantes con menú QR", "Tiendas con vitrina", "Domicilios y emprendimientos", "Carros y motos de trabajo"],
+   "pasos": [("Nos dices qué necesitas", "Stickers de QR, horario, letrero, logo o redes, y dónde van."),
+             ("Lo diseñamos con tu marca", "Te mostramos cómo queda antes de cortarlo."),
+             ("Lo cortamos y te lo enviamos", "Vinilo resistente, listo para pegar. El envío va aparte.")],
+   "incluye": ["10 stickers de QR para mesas desde $25.000", "Vinilo de vitrina con horario o redes desde $45.000", "Tu logo y tus colores", "Diseño incluido", "Envío a toda Colombia (aparte)"],
+   "ejemplos": [], "visual": "stickers"},
+  {"slug": "plan-cambios", "desde": '$30.000/mes', "nombre": "Plan de cambios mensual",
+   "gancho": "Cambias precios, productos o fotos cuando quieras: nos escribes y lo actualizamos.",
+   "para": ["Menús QR con precios que cambian", "Catálogos con productos nuevos", "Páginas de enlaces con promociones", "Quien no quiere pelear con la tecnología"],
+   "pasos": [("Nos escribes por WhatsApp", "«Sube el almuerzo a $18.000», «quita este producto», «pon esta foto»."),
+             ("Lo cambiamos", "Sin cobrarte cada cambio por aparte."),
+             ("Te avisamos cuando está", "Tu QR sigue siendo el mismo.")],
+   "incluye": ["Cambios de precios, productos, fotos y textos", "Promociones de temporada", "El mismo QR de siempre", "Se cancela cuando quieras"],
+   "ejemplos": [], "visual": "cambios"},
+  {"slug": "publicidad-redes", "desde": '$180.000/mes', "nombre": "Publicidad en Facebook e Instagram",
+   "gancho": "Anuncios que llevan a la gente de tu ciudad directo a tu WhatsApp o a tu menú.",
+   "para": ["Negocios que quieren más pedidos", "Lanzamientos y promociones", "Emprendimientos que venden por WhatsApp", "Quien ya tiene menú QR o página"],
+   "pasos": [("Definimos a quién llegar", "Tu ciudad, el tipo de cliente y cuánto quieres invertir."),
+             ("Armamos los anuncios", "Imágenes o videos con tu marca y un botón que abre tu WhatsApp."),
+             ("Los cuidamos cada semana", "Ajustamos lo que no funciona y te contamos cuántos te escribieron.")],
+   "incluye": ["Creación de la campaña y los anuncios", "Segmentación por ciudad y tipo de cliente", "Botón a tu WhatsApp, menú o página", "Ajustes cada semana", "Resumen mensual de resultados", "Lo que inviertes en anuncios lo pagas tú a Meta (tú decides cuánto)"],
+   "ejemplos": [], "visual": "anuncio"},
+  {"slug": "logo", "desde": '$100.000', "nombre": "Logo para tu negocio",
+   "gancho": "Un logo sencillo y claro que se vea bien en tu letrero, tu menú, tu WhatsApp y tus redes.",
+   "para": ["Negocios que empiezan", "Quien tiene un logo borroso o viejo", "Emprendimientos sin marca", "Antes de hacer tu página o tu menú"],
+   "pasos": [("Nos cuentas de tu negocio", "Qué vendes, a quién y qué colores te gustan."),
+             ("Te mostramos dos propuestas", "Eliges una y la ajustamos una vez."),
+             ("Te entregamos los archivos", "Para imprimir, para redes y para tu WhatsApp.")],
+   "incluye": ["Dos propuestas de logo", "Una ronda de cambios", "Versión a color y en una tinta", "Archivos PNG y vector (SVG)", "Foto de perfil para WhatsApp y redes"],
+   "ejemplos": [], "visual": "logo"},
+  {"slug": "dominio-correo", "desde": '$120.000/año', "nombre": "Dominio y correo de tu negocio",
+   "gancho": "tunegocio.com y ventas@tunegocio.com: que te vean serio desde el primer correo.",
+   "para": ["Negocios que mandan cotizaciones", "Empresas que venden a otras empresas", "Quien ya tiene página", "Quien usa un correo de Gmail personal"],
+   "pasos": [("Buscamos tu nombre", "Revisamos qué dominio está libre (.com o .com.co)."),
+             ("Lo registramos y configuramos", "El dominio y tu correo con el nombre del negocio."),
+             ("Te enseñamos a usarlo", "En el celular y en el computador.")],
+   "incluye": ["Dominio .com o .com.co por un año", "Correo con el nombre de tu negocio", "Configuración en tu celular", "Renovación cada año"],
+   "ejemplos": [], "visual": "dominio"},
+  {"slug": "redes-sociales", "desde": '$350.000/mes', "nombre": "Manejo de redes sociales",
+   "gancho": "Publicaciones y reels cada semana para que tu negocio no se vea abandonado.",
+   "para": ["Restaurantes y comidas", "Tiendas de ropa y accesorios", "Barberías, salones y uñas", "Turismo y hoteles"],
+   "pasos": [("Planeamos el mes", "Qué mostrar: productos, promociones, el día a día del negocio."),
+             ("Tú nos mandas fotos y videos", "Del celular está bien; te decimos cómo grabarlos."),
+             ("Lo editamos y lo publicamos", "Con tu marca, textos y en los mejores horarios.")],
+   "incluye": ["8 publicaciones al mes (4 reels y 4 imágenes)", "Textos y hashtags", "Diseño con tu marca", "Publicación en Facebook e Instagram", "Resumen mensual"],
+   "ejemplos": [], "visual": "redes"},
+  {"slug": "tienda-online", "desde": '$450.000', "nombre": "Tienda en línea",
+   "gancho": "Tu tienda con carrito, pagos en línea y envíos, para vender en toda Colombia.",
+   "para": ["Marcas con muchos productos", "Ropa, calzado y accesorios", "Quien quiere cobrar con tarjeta o PSE", "Quien ya vende por WhatsApp y quiere crecer"],
+   "pasos": [("Elegimos la plataforma", "Tiendanube o Shopify, según tu negocio y tu presupuesto."),
+             ("La montamos con tu marca", "Productos, categorías, pagos y envíos."),
+             ("Te enseñamos a manejarla", "Subir productos, ver pedidos y despachar.")],
+   "incluye": ["Montaje de la tienda con tu marca", "Hasta 30 productos cargados", "Pagos en línea (tarjeta, PSE, Nequi)", "Configuración de envíos", "La plataforma la pagas tú cada mes (Tiendanube desde $33.900)"],
+   "ejemplos": [], "visual": "tienda"},
   {"slug": "diseno-3d", "desde": '$12.000', "nombre": "Diseño e impresión 3D",
    "gancho": "La pieza que ya no se consigue: la diseñamos, la imprimimos y te la enviamos.",
    "para": ["Repuestos de electrodomésticos", "Perillas, tapas, clips y soportes", "Prototipos y piezas a medida", "Llaveros, letreros y regalos con logo"],
@@ -97,7 +162,7 @@ SERVICIOS = [
    "ejemplos": [("Taller 3D", "Piezas reales que hemos diseñado y formulario para cotizar.", "taller-3d")], "visual": "ficha3d"},
 ]
 
-# Ya no se venden sueltos (decisión del usuario 2026-12-03): van de regalo al armar un paquete de 2 o más servicios.
+# Ya no se venden sueltos (decisión del usuario 2026-12-03): se agregan solos al paquete con 2 o más servicios principales, sin anunciarlos.
 # Sus direcciones viejas redirigen a la sección «Arma tu paquete» de la portada.
 REGALOS = [
   {"slug": "google-maps", "desde": '$150.000', "nombre": "Tu negocio en Google Maps",
@@ -120,16 +185,15 @@ REGALOS = [
 PAQUETE_WA = enlace_wa("Hola, vi su página y quiero armar un paquete con los regalos")
 
 def regalo_html():
-    return f'''<section class="regalo"><h2>🎁 Arma tu paquete</h2>
-<p>Lleva <b>dos o más servicios</b> (menú QR, páginas, bot o asistente) y te <b>regalamos</b>:</p>
-<ul><li><b>WhatsApp Business bien montado</b><span>Catálogo con fotos y precios, bienvenida y respuestas rápidas.</span></li>
-<li><b>Tu negocio en Google Maps</b><span>Perfil con fotos, horario, ubicación y botón de WhatsApp.</span></li></ul>
+    """Invitación al armador de paquetes (sin anunciar lo que se incluye: decisión del usuario 2026-12-03)."""
+    return '''<section class="regalo"><h2>Arma tu paquete</h2>
+<p>¿Necesitas más de un servicio? Elígelos juntos y mira el total al instante.</p>
 <a class="regalo-btn" href="../../paquetes/">Armar mi paquete →</a></section>'''
 
 def redireccion(slug):
     return '''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <link rel="canonical" href="https://kalarca.com/"><meta http-equiv="refresh" content="0; url=/paquetes/">
-<title>Kalarca · Arma tu paquete</title></head><body><p>Este servicio ahora va de regalo en los paquetes. <a href="/paquetes/">Armar mi paquete</a>.</p></body></html>
+<title>Kalarca · Arma tu paquete</title></head><body><p>Este servicio ahora va dentro de los paquetes. <a href="/paquetes/">Armar mi paquete</a>.</p></body></html>
 '''
 
 VISUALES = {
@@ -144,6 +208,19 @@ VISUALES = {
 <div class="msj yo">La de las 11:30 porfa</div>
 <div class="msj bot"><small>Asistente · Tu Negocio</small>Listo ✅ Quedaste el sábado a las 11:30 a. m. Te enviamos un recordatorio el viernes.</div></div>''',
 }
+
+def ficha(titulo, filas):
+    return '<div class="fig ficha"><div class="fc">' + e(titulo) + '</div>' + "".join(f'<div><span>{e(a)}</span><b>{e(b)}</b></div>' for a, b in filas) + '</div>'
+VISUALES.update({
+  "resenas": ficha("PLACA DE RESEÑAS", [("Tamaño", "10 × 10 cm, de pie"), ("Se usa", "Acercar el celular o escanear"), ("Abre", "«Escribir una reseña» en Google"), ("Lleva", "Tu logo + QR + chip NFC")]),
+  "stickers": ficha("STICKERS Y VINILOS", [("QR para mesas", "10 stickers desde $25.000"), ("Vitrina", "Horario o redes desde $45.000"), ("Material", "Vinilo resistente"), ("Diseño", "Incluido, con tu marca")]),
+  "cambios": ficha("ESTE MES", [("Lunes", "Almuerzo a $18.000 ✓"), ("Miércoles", "Producto nuevo con foto ✓"), ("Viernes", "Promo del fin de semana ✓"), ("Tu QR", "El mismo de siempre")]),
+  "anuncio": ficha("TU CAMPAÑA", [("Llega a", "Gente de tu ciudad"), ("Botón", "Escríbenos por WhatsApp"), ("Inversión", "La decides tú"), ("Reporte", "Cuántos te escribieron")]),
+  "logo": ficha("TU LOGO", [("Propuestas", "2"), ("Cambios", "1 ronda"), ("Archivos", "PNG + vector SVG"), ("Extra", "Foto de perfil para WhatsApp")]),
+  "dominio": ficha("TU DIRECCIÓN", [("Página", "tunegocio.com"), ("Correo", "ventas@tunegocio.com"), ("Dura", "1 año, renovable"), ("Funciona en", "Celular y computador")]),
+  "redes": ficha("TU MES EN REDES", [("Reels", "4"), ("Imágenes", "4"), ("Redes", "Facebook + Instagram"), ("Textos", "Incluidos")]),
+  "tienda": ficha("TU TIENDA", [("Productos", "Hasta 30 cargados"), ("Pagos", "Tarjeta, PSE, Nequi"), ("Envíos", "Toda Colombia"), ("Plataforma", "Tiendanube o Shopify")]),
+})
 
 CSS = open(os.path.join(BASE, "servicios.css")).read() if os.path.exists(os.path.join(BASE, "servicios.css")) else ""
 
@@ -361,7 +438,7 @@ def pagina(s):
 <main class="hoja">
   <a class="marca" href="../../"><img src="../../kalarca.svg" alt=""><span>kalarca</span></a>
   <header><small class="eti">SERVICIO</small><h1>{e(s["nombre"])}</h1><p class="gancho">{e(s["gancho"])}</p>
-    <div class="datos">{f'<span class="desde">Desde {e(s["desde"])}</span>' if s.get("desde") else '<span class="desde">Pregunta tu precio</span>'}<span>Toda Colombia</span><span>A distancia</span><span>Listo de un día para otro, según lo que lleve</span></div>
+    <div class="datos">{f'<span class="desde">Desde {e(s["desde"])}</span>' if s.get("desde") else '<span class="desde">Pregunta tu precio</span>'}<span>Toda Colombia</span><span>A distancia</span>{"" if "/" in (s.get("desde") or "") else "<span>Listo de un día para otro, según lo que lleve</span>"}</div>
     <p class="intriga">{"El precio final depende de lo que necesites. " if s.get("desde") else ""}Pregúntanos por el tuyo: te lo decimos sin compromiso.</p></header>
   {ejemplos}
   <section><h2>Para quién es</h2><ul class="para">{"".join(f"<li>{e(x)}</li>" for x in s["para"])}</ul></section>
