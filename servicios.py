@@ -314,7 +314,7 @@ def sitemap_y_robots():
     import datetime
     hoy = datetime.date.today().isoformat()
     urls = [(SITIO + "/", "1.0")] + [(f"{SITIO}/servicios/{x['slug']}/", "0.8") for x in SERVICIOS] + [
-        (SITIO + "/muestras/", "0.7"), (SITIO + "/marcas-aliadas/chaparral-travel/", "0.6"), (SITIO + "/marcas-aliadas/proex-carnicos/", "0.6"), (SITIO + "/privacidad/", "0.2")]
+        (SITIO + "/marcas-aliadas/chaparral-travel/", "0.6"), (SITIO + "/marcas-aliadas/proex-carnicos/", "0.6"), (SITIO + "/privacidad/", "0.2")]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n"
     open(os.path.join(BASE, "sitemap.xml"), "w").write(xml)
