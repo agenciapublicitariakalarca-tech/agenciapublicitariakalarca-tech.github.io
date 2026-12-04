@@ -130,6 +130,17 @@
   .uso b { display: block; margin-top: 6px; font-family: var(--display); font-size: 20px; line-height: 1.15; }
   .uso span { display: block; color: var(--tenue); font-size: 14px; margin-top: 2px; }
   .uso em { display: block; font-style: normal; color: var(--ladera); font-weight: 600; font-size: 14px; margin-top: 6px; }
+  .armar { display: grid; gap: 8px; padding: 26px 24px; border-radius: 22px; text-decoration: none; color: #fff;
+           background: linear-gradient(135deg, #0f5132, #2f8f5b); box-shadow: 0 10px 30px rgba(15, 81, 50, .28); transition: transform .15s, box-shadow .15s; }
+  .armar:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(15, 81, 50, .36); }
+  .armar:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+  .armar small { font: 500 11.5px var(--dato); letter-spacing: 2px; color: #cdeec0; }
+  .armar b { font: 800 clamp(30px, 7vw, 44px)/1 var(--display); letter-spacing: -1px; }
+  .armar span { font-size: 14.5px; color: #e3f4e6; line-height: 1.45; }
+  .armar em { font-style: normal; justify-self: start; margin-top: 6px; background: #9be15d; color: #0a1d14; font-weight: 700; padding: 11px 22px; border-radius: 999px; font-size: 16px; }
+  .tambien { margin: 12px 0 0; font-size: 14px; color: var(--tenue); }
+  .tambien i { font-style: normal; opacity: .75; }
+  .tambien a { color: var(--ladera); }
   .intriga { margin: -6px 0 0; font-size: 14.5px; color: var(--tenue); }
   .intriga b { color: var(--ladera); }
   .regalo { background: var(--papel); border: 1px solid var(--borde); border-radius: 18px; padding: 18px 20px; scroll-margin-top: 16px; }
@@ -141,7 +152,7 @@
   .regalo li span { font-size: 14px; color: var(--tenue); }
   .regalo-btn { display: inline-block; background: #2f8f5b; color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 999px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Sirve si mi negocio no está en una ciudad grande?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Trabajamos 100 % a distancia para cualquier ciudad de Colombia: todo se hace por WhatsApp, sin que tengas que ir a ningún lado."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Cada servicio tiene un precio de partida (lo ves arriba). El valor final depende de lo que tu negocio necesite y te lo decimos sin compromiso antes de empezar."}}, {"@type": "Question", "name": "¿Cómo pago?", "acceptedAnswer": {"@type": "Answer", "text": "Pagas el 50 % para empezar y el resto cuando lo revisas funcionando. Recibimos Nequi, transferencia o Bre-B y link de pago."}}, {"@type": "Question", "name": "¿Qué necesito para empezar?", "acceptedAnswer": {"@type": "Answer", "text": "Tu logo, fotos y la información de tu negocio: productos, precios, horario y dirección. Si te falta algo, te decimos cómo resolverlo."}}, {"@type": "Question", "name": "¿Necesito saber de tecnología?", "acceptedAnswer": {"@type": "Answer", "text": "No. Te lo entregamos funcionando y te enseñamos a usarlo paso a paso."}}, {"@type": "Question", "name": "¿Puedo pedir cambios?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Antes de pagar el resto lo revisas con calma y ajustamos lo que haga falta."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Sirve si mi negocio no está en una ciudad grande?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Trabajamos 100 % a distancia para cualquier ciudad de Colombia: todo se hace por WhatsApp, sin que tengas que ir a ningún lado."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Cada servicio tiene un precio de partida (lo ves al armar tu paquete). El valor final depende de lo que tu negocio necesite y te lo decimos sin compromiso antes de empezar."}}, {"@type": "Question", "name": "¿Cómo pago?", "acceptedAnswer": {"@type": "Answer", "text": "Pagas el 50 % para empezar y el resto cuando lo revisas funcionando. Recibimos Nequi, transferencia o Bre-B y link de pago."}}, {"@type": "Question", "name": "¿Qué necesito para empezar?", "acceptedAnswer": {"@type": "Answer", "text": "Tu logo, fotos y la información de tu negocio: productos, precios, horario y dirección. Si te falta algo, te decimos cómo resolverlo."}}, {"@type": "Question", "name": "¿Necesito saber de tecnología?", "acceptedAnswer": {"@type": "Answer", "text": "No. Te lo entregamos funcionando y te enseñamos a usarlo paso a paso."}}, {"@type": "Question", "name": "¿Puedo pedir cambios?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Antes de pagar el resto lo revisas con calma y ajustamos lo que haga falta."}}]}</script>
 </head>
 <body>
 <canvas id="curvas" aria-hidden="true"></canvas>
@@ -164,22 +175,14 @@
 
 
   <section>
-    <h2>Rutas para tu negocio</h2>
-    <div class="rutas">
-      <a class="ruta" href="paquetes/"><b>Arma tu paquete</b><span>Elige varios servicios y mira el total al instante.</span><em class="ver">armar →</em></a>
-      <a class="ruta" href="servicios/pagina-enlaces/"><b>Página de enlaces con QR</b><span>Un solo link con WhatsApp, redes, ubicación y precios. Ya la usa una marca aliada.</span><em class="ver">desde $95.000 →</em></a>
-      <a class="ruta" href="servicios/menu-qr/"><b>Menú o catálogo QR</b><span>Tus clientes ven tus productos desde la cámara del celular. Ya lo usa una marca aliada.</span><em class="ver">desde $150.000 →</em></a>
-      <a class="ruta" href="servicios/bot-whatsapp/"><b>Bot de WhatsApp</b><span>Responde al instante y te deja el pedido listo</span><em class="ver">desde $95.000/mes →</em></a>
-      <a class="ruta" href="servicios/asistente-ia/"><b>Asistente con IA</b><span>Entiende lo que tus clientes escriben y responde como tú, 24 horas</span><em class="ver">desde $145.000/mes →</em></a>
-      <a class="ruta" href="servicios/pagina-negocio/"><b>Página para tu negocio</b><span>Que te encuentren en Google y te escriban</span><em class="ver">desde $330.000 →</em></a>
-      <a class="ruta" href="servicios/tienda-online/"><b>Tienda en línea</b><span>Carrito, pagos con tarjeta, PSE o Nequi y envíos a toda Colombia</span><em class="ver">desde $450.000 →</em></a>
-      <a class="ruta" href="servicios/redes-sociales/"><b>Manejo de redes sociales</b><span>8 publicaciones al mes con reels, textos y tu marca</span><em class="ver">desde $350.000/mes →</em></a>
-      <a class="ruta" href="servicios/publicidad-redes/"><b>Publicidad en Facebook e Instagram</b><span>Anuncios que llevan a la gente de tu ciudad a tu WhatsApp</span><em class="ver">desde $180.000/mes →</em></a>
-      <a class="ruta" href="paquetes/#extras"><b>Añadidos para cualquier servicio</b><span>Logo · dominio y correo · placa de reseñas para Google · stickers y vinilos · plan de cambios</span><em class="ver">desde $25.000 →</em></a>
-      <a class="ruta" href="servicios/diseno-3d/"><b>Diseño e impresión 3D</b><span>Repuestos desde $25.000 · llaveros y letreros con logo desde $12.000. Enviados a tu ciudad.</span><em class="ver">desde $12.000 →</em></a>
-      <a class="ruta" href="servicios/dropshippers/"><b>Para dropshippers</b><span>Página de producto y bot que confirma pedidos contraentrega</span><em class="ver">pregunta →</em></a>
-      <div class="ruta"><b>Guías y cursos prácticos</b><span>Mecánica, electrónica, impresión 3D y otros oficios, para aprender a tu ritmo.</span><em class="ver sin">muy pronto</em></div>
-    </div>
+    <h2>Lo que hacemos por tu negocio</h2>
+    <a class="armar" href="paquetes/">
+      <small>ELIGE Y MIRA EL TOTAL AL INSTANTE</small>
+      <b>Arma tu paquete</b>
+      <span>Menú o catálogo QR · página de enlaces · página para tu negocio · tienda en línea · bot y asistente con IA · redes · publicidad · logo · dominio · placa de reseñas · stickers</span>
+      <em>Empezar →</em>
+    </a>
+    <p class="tambien">También: <a href="servicios/diseno-3d/">Diseño e impresión 3D</a> · <a href="servicios/dropshippers/">Para dropshippers</a> · Guías y cursos <i>(muy pronto)</i></p>
   </section>
 
   <p class="intriga">Son precios de partida: el tuyo depende de lo que tu negocio necesite. <b>Pregúntanos y te lo decimos sin compromiso.</b></p>
@@ -216,7 +219,7 @@
     <h2>Preguntas frecuentes</h2>
     <div class="faq">
       <details><summary>¿Sirve si mi negocio no está en una ciudad grande?</summary><p>Sí. Trabajamos 100 % a distancia para cualquier ciudad de Colombia: todo se hace por WhatsApp, sin que tengas que ir a ningún lado.</p></details>
-      <details><summary>¿Cuánto cuesta?</summary><p>Cada servicio tiene un precio de partida (lo ves arriba). El valor final depende de lo que tu negocio necesite y te lo decimos sin compromiso antes de empezar.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Cada servicio tiene un precio de partida (lo ves al armar tu paquete). El valor final depende de lo que tu negocio necesite y te lo decimos sin compromiso antes de empezar.</p></details>
       <details><summary>¿Cómo pago?</summary><p>Pagas el 50 % para empezar y el resto cuando lo revisas funcionando. Recibimos Nequi, transferencia o Bre-B y link de pago.</p></details>
       <details><summary>¿Qué necesito para empezar?</summary><p>Tu logo, fotos y la información de tu negocio: productos, precios, horario y dirección. Si te falta algo, te decimos cómo resolverlo.</p></details>
       <details><summary>¿Necesito saber de tecnología?</summary><p>No. Te lo entregamos funcionando y te enseñamos a usarlo paso a paso.</p></details>
