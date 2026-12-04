@@ -18,11 +18,12 @@ e = html.escape
 CLIENTES = {"chaparral-travel": os.path.join(BASE, "..", "entregas", "clientes", "chaparral-travel"),
             "proex-carnicos": os.path.join(BASE, "..", "..", "proex-carnicos")}   # marcas aliadas reales (no muestras)
 
-PUBLICADAS = os.path.join(BASE, "..", "clientes-publicadas")   # aquí está el ícono de app de cada marca aliada
+PUBLICADAS = os.path.join(BASE, "..", "clientes-publicadas")   # ícono de app de cada marca aliada
+MUESTRAS_PUB = os.path.join(BASE, "..", "muestras-publicadas")  # ícono de app de cada muestra
 
 def icono_de(carpeta):
-    """Ícono de la app de un ejemplo (solo las marcas aliadas lo tienen)."""
-    return os.path.join(PUBLICADAS, carpeta, "icono-192.png")
+    """Ícono de la app de un ejemplo (marca aliada o muestra)."""
+    return os.path.join(PUBLICADAS if carpeta in CLIENTES else MUESTRAS_PUB, carpeta, "icono-192.png")
 
 def m(carpeta):
     if carpeta in CLIENTES:
