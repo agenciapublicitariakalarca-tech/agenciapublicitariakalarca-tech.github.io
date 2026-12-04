@@ -33,11 +33,10 @@ h1 { margin: 0; font: 800 clamp(38px, 8vw, 60px)/1 var(--display); letter-spacin
 h2 { margin: 0 0 14px; font: 500 12.5px var(--dato); letter-spacing: 3px; text-transform: uppercase; color: var(--tenue); }
 
 /* Ejemplos: captura + QR que se toca */
-.ejs { display: grid; gap: 16px; }
-.ej { display: grid; grid-template-columns: minmax(0, 200px) 1fr; gap: 20px; background: var(--papel); border: 1px solid var(--borde); border-radius: 20px; padding: 16px; }
-@media (max-width: 520px) { .ej { grid-template-columns: 1fr; } .cap { max-width: 240px; } }
-.cap { display: block; border-radius: 22px; overflow: hidden; border: 8px solid #0b0f0d; aspect-ratio: 390 / 640; max-width: 100%; }
-.cap img { width: 100%; display: block; }
+.ejs { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ej { display: grid; background: var(--papel); border: 1px solid var(--borde); border-radius: 20px; padding: 16px; }
+.app { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.app img { width: 56px; height: 56px; border-radius: 14px; flex: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
 .ejt { display: grid; gap: 8px; align-content: start; min-width: 0; }
 .ejt b { font: 600 24px/1.1 var(--display); }
 .ejt > span { color: var(--tenue); }

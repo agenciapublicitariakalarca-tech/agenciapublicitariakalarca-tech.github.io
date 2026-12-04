@@ -18,6 +18,12 @@ e = html.escape
 CLIENTES = {"chaparral-travel": os.path.join(BASE, "..", "entregas", "clientes", "chaparral-travel"),
             "proex-carnicos": os.path.join(BASE, "..", "..", "proex-carnicos")}   # marcas aliadas reales (no muestras)
 
+PUBLICADAS = os.path.join(BASE, "..", "clientes-publicadas")   # aquí está el ícono de app de cada marca aliada
+
+def icono_de(carpeta):
+    """Ícono de la app de un ejemplo (solo las marcas aliadas lo tienen)."""
+    return os.path.join(PUBLICADAS, carpeta, "icono-192.png")
+
 def m(carpeta):
     if carpeta in CLIENTES:
         return f"{SITIO}/marcas-aliadas/{carpeta}/"
@@ -317,8 +323,8 @@ def sitemap_y_robots():
 def pagina(s):
     otros = "".join(f'<a href="../{o["slug"]}/">{e(o["nombre"])}</a>' for o in SERVICIOS if o["slug"] != s["slug"])
     if s["ejemplos"]:
-        ej = "".join(f'''<article class="ej"><a class="cap" href="{m(c)}" target="_blank" rel="noopener"><img src="{c}.png" alt="Captura de {e(n)}" loading="lazy"></a>
-<div class="ejt">{'<span class="sello">Marca aliada</span>' if c in CLIENTES else ''}<b>{e(n)}</b><span>{e(d)}</span><a class="qr" href="{m(c)}" target="_blank" rel="noopener" aria-label="Abrir {e(n)}">{f'<img src="{c}-qr.png" alt="Código QR de {e(n)} con su logo">' if c in CLIENTES else qr_svg(m(c))}</a>
+        ej = "".join(f'''<article class="ej">
+<div class="ejt">{'<span class="sello">Marca aliada</span>' if c in CLIENTES else ''}<div class="app">{f'<img src="{c}-icono.png" alt="Ícono de la app de {e(n)}" width="56" height="56">' if os.path.exists(icono_de(c)) else ''}<b>{e(n)}</b></div><span>{e(d)}</span><a class="qr" href="{m(c)}" target="_blank" rel="noopener" aria-label="Abrir {e(n)}">{f'<img src="{c}-qr.png" alt="Código QR de {e(n)} con su logo">' if c in CLIENTES else qr_svg(m(c))}</a>
 <small>Toca el código (o escanéalo desde otro celular) para abrir {'su página' if c in CLIENTES else 'la muestra'}</small></div></article>''' for n, d, c in s["ejemplos"])
         ejemplos = f'<section><h2>Pruébalo</h2><div class="ejs">{ej}</div></section>'
     else:
@@ -358,8 +364,13 @@ def main():
     for s in SERVICIOS:
         d = os.path.join(raiz, s["slug"])
         os.makedirs(d, exist_ok=True)
+        quedan = {f"{c}{x}.png" for _, _, c in s["ejemplos"] for x in ("-qr", "-icono")}
+        for viejo in os.listdir(d):   # ya no se muestran capturas de las páginas
+            if viejo.endswith(".png") and viejo not in quedan:
+                os.remove(os.path.join(d, viejo))
         for _, _, c in s["ejemplos"]:
-            shutil.copy(os.path.join(CLIENTES.get(c) or os.path.join(MUESTRAS, c), "captura.png"), os.path.join(d, c + ".png"))
+            if os.path.exists(icono_de(c)):
+                shutil.copy(icono_de(c), os.path.join(d, c + "-icono.png"))
             if c in CLIENTES:
                 shutil.copy(os.path.join(BASE, "casos", c + "-qr.png"), os.path.join(d, c + "-qr.png"))
         open(os.path.join(d, "index.html"), "w").write(pagina(s))
