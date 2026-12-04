@@ -87,6 +87,19 @@ SERVICIOS = [
    "incluye": ["Página de un producto con formulario contraentrega", "Bot que confirma, corrige la dirección o detecta cancelaciones", "Tablero de pedidos del día", "Mensajes con tu marca"],
    "ejemplos": [("Página de producto", "Licuadora Brisa: llena el formulario de pedido.", "dropi-producto"),
                 ("Bot de confirmación", "Haz de compradora y mira el tablero.", "dropi-confirmacion")]},
+  {"slug": "diseno-3d", "desde": '$12.000', "nombre": "Diseño e impresión 3D",
+   "gancho": "La pieza que ya no se consigue: la diseñamos, la imprimimos y te la enviamos.",
+   "para": ["Repuestos de electrodomésticos", "Perillas, tapas, clips y soportes", "Prototipos y piezas a medida", "Llaveros, letreros y regalos con logo"],
+   "pasos": [("Nos mandas fotos con medidas", "Con una regla al lado y para qué se usa la pieza."),
+             ("La diseñamos y te cotizamos", "Elegimos el material según el uso: PLA, PETG o ABS."),
+             ("La imprimimos y la enviamos", "A cualquier ciudad de Colombia.")],
+   "incluye": ["Repuestos pequeños desde $25.000", "Piezas resistentes (engranajes, carcasas) desde $45.000", "Llaveros, figuras y letreros con logo desde $12.000", "Diseño a partir de la pieza rota o de fotos", "Envío a toda Colombia"],
+   "ejemplos": [("Taller 3D", "Piezas reales que hemos diseñado y formulario para cotizar.", "taller-3d")], "visual": "ficha3d"},
+]
+
+# Ya no se venden sueltos (decisión del usuario 2026-12-03): van de regalo al armar un paquete de 2 o más servicios.
+# Sus direcciones viejas redirigen a la sección «Arma tu paquete» de la portada.
+REGALOS = [
   {"slug": "google-maps", "desde": '$150.000', "nombre": "Tu negocio en Google Maps",
    "gancho": "Que te encuentren cuando buscan «cerca de mí», con fotos, horario y botón de WhatsApp.",
    "para": ["Negocios con local", "Negocios que van a domicilio", "Quien no aparece en Google", "Quien tiene un perfil viejo o sin fotos"],
@@ -103,15 +116,21 @@ SERVICIOS = [
              ("Te enseñamos a usarlo", "Etiquetas, respuestas rápidas y catálogo.")],
    "incluye": ["Perfil de empresa con horario y dirección", "Catálogo con fotos y precios", "Mensajes de bienvenida y ausencia", "Respuestas rápidas"],
    "ejemplos": [("Lucía Accesorios", "Perfil, catálogo, bienvenida automática y respuestas rápidas.", "whatsapp-business")], "visual": "whatsapp"},
-  {"slug": "diseno-3d", "desde": '$12.000', "nombre": "Diseño e impresión 3D",
-   "gancho": "La pieza que ya no se consigue: la diseñamos, la imprimimos y te la enviamos.",
-   "para": ["Repuestos de electrodomésticos", "Perillas, tapas, clips y soportes", "Prototipos y piezas a medida", "Llaveros, letreros y regalos con logo"],
-   "pasos": [("Nos mandas fotos con medidas", "Con una regla al lado y para qué se usa la pieza."),
-             ("La diseñamos y te cotizamos", "Elegimos el material según el uso: PLA, PETG o ABS."),
-             ("La imprimimos y la enviamos", "A cualquier ciudad de Colombia.")],
-   "incluye": ["Repuestos pequeños desde $25.000", "Piezas resistentes (engranajes, carcasas) desde $45.000", "Llaveros, figuras y letreros con logo desde $12.000", "Diseño a partir de la pieza rota o de fotos", "Envío a toda Colombia"],
-   "ejemplos": [("Taller 3D", "Piezas reales que hemos diseñado y formulario para cotizar.", "taller-3d")], "visual": "ficha3d"},
 ]
+PAQUETE_WA = enlace_wa("Hola, vi su página y quiero armar un paquete con los regalos")
+
+def regalo_html():
+    return f'''<section class="regalo"><h2>🎁 Arma tu paquete</h2>
+<p>Lleva <b>dos o más servicios</b> (menú QR, páginas, bot o asistente) y te <b>regalamos</b>:</p>
+<ul><li><b>WhatsApp Business bien montado</b><span>Catálogo con fotos y precios, bienvenida y respuestas rápidas.</span></li>
+<li><b>Tu negocio en Google Maps</b><span>Perfil con fotos, horario, ubicación y botón de WhatsApp.</span></li></ul>
+<a class="regalo-btn" href="{PAQUETE_WA}" target="_blank" rel="noopener">Quiero armar mi paquete</a></section>'''
+
+def redireccion(slug):
+    return '''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<link rel="canonical" href="https://kalarca.com/"><meta http-equiv="refresh" content="0; url=/#paquetes">
+<title>Kalarca · Arma tu paquete</title></head><body><p>Este servicio ahora va de regalo en los paquetes. <a href="/#paquetes">Ver los paquetes</a>.</p></body></html>
+'''
 
 VISUALES = {
   "maps": '''<div class="fig maps"><div class="mapa"><span class="pin"></span></div><div class="mc"><b>Tu Negocio</b><span class="est">4,8 ★★★★★ <em>(126)</em></span>
@@ -350,6 +369,7 @@ def pagina(s):
   <section><h2>Qué incluye</h2><ul class="incluye">{"".join(f"<li>{e(x)}</li>" for x in s["incluye"])}</ul></section>
   {niveles(s)}
   {planes(s)}
+  {regalo_html() if s["slug"] not in ("diseno-3d",) else ""}
   {contacto(s)}
   {desglose_mes(s)}
   <nav class="otros" aria-label="Otros servicios"><h2>Otros servicios</h2><div>{otros}</div></nav>
@@ -375,6 +395,11 @@ def main():
             if c in CLIENTES:
                 shutil.copy(os.path.join(BASE, "casos", c + "-qr.png"), os.path.join(d, c + "-qr.png"))
         open(os.path.join(d, "index.html"), "w").write(pagina(s))
+    for r in REGALOS:   # direcciones viejas → portada, sección paquetes
+        d = os.path.join(raiz, r["slug"])
+        if os.path.isdir(d): shutil.rmtree(d)
+        os.makedirs(d)
+        open(os.path.join(d, "index.html"), "w").write(redireccion(r["slug"]))
     sitemap_y_robots()
     print(f"{len(SERVICIOS)} páginas en {raiz} + sitemap.xml y robots.txt")
 
