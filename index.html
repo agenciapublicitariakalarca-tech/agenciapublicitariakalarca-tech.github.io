@@ -63,7 +63,7 @@
   /* Cumbre: la marca */
   .cumbre { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
   .cumbre img { width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 8px 24px rgba(15, 81, 50, .25); }
-  .cumbre h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 44px; line-height: .95; letter-spacing: -1.5px; }
+  .cumbre .marca { margin: 0; font-family: var(--display); font-weight: 800; font-size: 44px; line-height: .95; letter-spacing: -1.5px; }
   .cumbre .tipo { margin-top: 6px; font-family: var(--dato); font-size: 11.5px; letter-spacing: 2.5px; color: var(--ladera); }
   .coord { font-family: var(--dato); font-size: 11.5px; color: var(--tenue); letter-spacing: .5px;
            display: flex; flex-wrap: wrap; gap: 6px 14px; border-top: 1px dashed var(--borde); border-bottom: 1px dashed var(--borde); padding-block: 8px; }
@@ -86,6 +86,16 @@
   @media print { .wa-flota { display: none; } }
   .boton small { display: block; font-weight: 400; font-size: 13.5px; opacity: .8; }
   .boton:focus-visible, .ruta:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+
+  .faq { background: var(--papel); border: 1px solid var(--borde); border-radius: 18px; overflow: hidden; }
+  .faq details { border-top: 1px solid var(--borde); }
+  .faq details:first-child { border-top: 0; }
+  .faq summary { cursor: pointer; list-style: none; padding: 15px 44px 15px 18px; font-weight: 600; font-size: 15.5px; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-family: var(--dato); color: var(--ladera); font-size: 18px; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq summary:focus-visible { outline: 3px solid var(--lima); outline-offset: -3px; }
+  .faq p { margin: 0; padding: 0 18px 16px; font-size: 14.5px; color: var(--tenue); line-height: 1.5; }
 
   /* Rutas: cada servicio baja a su muestra */
   h2 { margin: 0 0 4px; font-family: var(--dato); font-size: 12px; font-weight: 500; letter-spacing: 2.5px; color: var(--tenue); text-transform: uppercase; }
@@ -120,6 +130,7 @@
   .intriga { margin: -6px 0 0; font-size: 14.5px; color: var(--tenue); }
   .intriga b { color: var(--ladera); }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Sirve si mi negocio no está en una ciudad grande?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Trabajamos 100 % a distancia para cualquier ciudad de Colombia: todo se hace por WhatsApp, sin que tengas que ir a ningún lado."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Cada servicio tiene un precio de partida (lo ves arriba). El valor final depende de lo que tu negocio necesite y te lo decimos sin compromiso antes de empezar."}}, {"@type": "Question", "name": "¿Cómo pago?", "acceptedAnswer": {"@type": "Answer", "text": "Pagas el 50 % para empezar y el resto cuando lo revisas funcionando. Recibimos Nequi, transferencia o Bre-B y link de pago."}}, {"@type": "Question", "name": "¿Qué necesito para empezar?", "acceptedAnswer": {"@type": "Answer", "text": "Tu logo, fotos y la información de tu negocio: productos, precios, horario y dirección. Si te falta algo, te decimos cómo resolverlo."}}, {"@type": "Question", "name": "¿Necesito saber de tecnología?", "acceptedAnswer": {"@type": "Answer", "text": "No. Te lo entregamos funcionando y te enseñamos a usarlo paso a paso."}}, {"@type": "Question", "name": "¿Puedo pedir cambios?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Antes de pagar el resto lo revisas con calma y ajustamos lo que haga falta."}}]}</script>
 </head>
 <body>
 <canvas id="curvas" aria-hidden="true"></canvas>
@@ -128,7 +139,7 @@
   <header class="cumbre">
     <img src="kalarca.svg" alt="Logo de Kalarca: montaña con señal">
     <div>
-      <h1>kalarca</h1>
+      <div class="marca">kalarca</div>
       <div class="tipo">AGENCIA PUBLICITARIA</div>
     </div>
   </header>
@@ -137,7 +148,7 @@
     <span>Toda Colombia</span><span>100 % a distancia</span><span>Pagos en pesos</span>
   </div>
 
-  <p class="tesis">Tecnología para que tu negocio venda más. <em>En cualquier ciudad de Colombia.</em></p>
+  <h1 class="tesis">Menús QR, páginas y bots de WhatsApp para que tu negocio venda más. <em>En cualquier ciudad de Colombia.</em></h1>
 
 
 
@@ -158,6 +169,7 @@
   </section>
 
   <p class="intriga">Son precios de partida: el tuyo depende de lo que tu negocio necesite. <b>Pregúntanos y te lo decimos sin compromiso.</b></p>
+  <div class="cta"><a class="boton wa" href="https://wa.me/573006975454?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20saber%20m%C3%A1s%20de%20sus%20servicios" target="_blank" rel="noopener"><span>Escríbenos por WhatsApp<small>Te respondemos al instante</small></span><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg></a></div>
 
   <section>
     <h2>Ya lo usan</h2>
@@ -186,8 +198,23 @@
     <div class="pago"><span>Nequi</span><span>Transferencia o Bre-B</span><span>Link de pago</span></div>
   </section>
 
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Sirve si mi negocio no está en una ciudad grande?</summary><p>Sí. Trabajamos 100 % a distancia para cualquier ciudad de Colombia: todo se hace por WhatsApp, sin que tengas que ir a ningún lado.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Cada servicio tiene un precio de partida (lo ves arriba). El valor final depende de lo que tu negocio necesite y te lo decimos sin compromiso antes de empezar.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Pagas el 50 % para empezar y el resto cuando lo revisas funcionando. Recibimos Nequi, transferencia o Bre-B y link de pago.</p></details>
+      <details><summary>¿Qué necesito para empezar?</summary><p>Tu logo, fotos y la información de tu negocio: productos, precios, horario y dirección. Si te falta algo, te decimos cómo resolverlo.</p></details>
+      <details><summary>¿Necesito saber de tecnología?</summary><p>No. Te lo entregamos funcionando y te enseñamos a usarlo paso a paso.</p></details>
+      <details><summary>¿Puedo pedir cambios?</summary><p>Sí. Antes de pagar el resto lo revisas con calma y ajustamos lo que haga falta.</p></details>
+    </div>
+  </section>
+
+  <div class="cta"><a class="boton wa" href="https://wa.me/573006975454?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20saber%20m%C3%A1s%20de%20sus%20servicios" target="_blank" rel="noopener"><span>¿Tienes una duda? Escríbenos<small>WhatsApp · sin compromiso</small></span><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg></a></div>
+
   <footer>Kalarca · Agencia publicitaria<br>Síguenos en <a href="https://www.facebook.com/kalarca.agencia" target="_blank" rel="noopener">Facebook</a> · Instagram y TikTok muy pronto. Las muestras usan negocios inventados, salvo las marcas aliadas marcadas.</footer>
 </main>
+<a class="wa-flota" href="https://wa.me/573006975454?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20saber%20m%C3%A1s%20de%20sus%20servicios" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg></a>
 
 <script>
   // Curvas de nivel: un relieve suave dibujado una sola vez (sin animación).
