@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arma tu paquete · Kalarca</title>
+<meta name="description" content="Elige dos o más servicios (menú QR, páginas, bot o asistente con IA), mira el total al instante y te regalamos WhatsApp Business y tu negocio en Google Maps.">
+<link rel="canonical" href="https://kalarca.com/paquetes/">
+<meta property="og:title" content="Arma tu paquete · Kalarca">
+<meta property="og:description" content="Elige tus servicios, mira el total y llévate de regalo WhatsApp Business y Google Maps.">
+<meta property="og:image" content="https://kalarca.com/og.png"><meta property="og:url" content="https://kalarca.com/paquetes/"><meta property="og:type" content="website">
+<meta name="theme-color" content="#2f8f5b">
+<link rel="icon" href="../favicon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kalarca">
+<script src="../como-app.js" data-nombre="Kalarca" data-color="#2f8f5b" data-sw="../sw.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../servicios/servicios.css">
+<style>
+  .hoja { padding-bottom: 150px; }
+  .lista { display: grid; gap: 12px; }
+  .srv { background: var(--papel); border: 1px solid var(--borde); border-radius: 18px; padding: 16px 18px; display: grid; gap: 10px; transition: border-color .15s, box-shadow .15s; }
+  .srv.on { border-color: var(--ladera); box-shadow: 0 0 0 1px var(--ladera); }
+  .srv-t { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .srv-t b { font: 700 19px/1.2 var(--display); }
+  .srv-t a { font: 500 12px var(--dato); text-decoration: none; white-space: nowrap; }
+  .srv p { margin: 0; font-size: 14px; color: var(--tenue); }
+  .ops { display: flex; flex-wrap: wrap; gap: 8px; }
+  .op { font: 600 14px var(--texto); color: var(--tinta); background: transparent; border: 1px solid var(--borde); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .op small { font: 500 12px var(--dato); color: var(--tenue); margin-left: 6px; }
+  .op[aria-pressed="true"] { background: #2f8f5b; border-color: #2f8f5b; color: #fff; }
+  .op[aria-pressed="true"] small { color: #e6f5ea; }
+  .op:focus-visible { outline: 3px solid var(--lima); outline-offset: 2px; }
+
+  .regalos { border: 1px dashed var(--borde); border-radius: 18px; padding: 16px 18px; display: grid; gap: 10px; transition: background .2s; }
+  .regalos.ok { background: color-mix(in srgb, var(--lima) 16%, var(--papel)); border-style: solid; border-color: var(--ladera); }
+  .regalos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .regalos li { display: grid; padding-left: 30px; position: relative; opacity: .55; transition: opacity .2s; }
+  .regalos.ok li { opacity: 1; }
+  .regalos li::before { content: "🔒"; position: absolute; left: 0; top: 0; }
+  .regalos.ok li::before { content: "🎁"; }
+  .regalos li span { font-size: 14px; color: var(--tenue); }
+  .regalos .estado { margin: 0; font-weight: 600; color: var(--ladera); }
+
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--papel); border-top: 1px solid var(--borde);
+           box-shadow: 0 -6px 24px rgba(0, 0, 0, .12); padding: 12px max(16px, env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)); }
+  .barra-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 14px; justify-content: space-between; flex-wrap: wrap; }
+  .tot small { display: block; font: 500 11.5px var(--dato); color: var(--tenue); letter-spacing: 1px; }
+  .tot b { font: 800 24px/1.1 var(--display); }
+  .tot span { font-size: 13px; color: var(--tenue); }
+  .enviar { display: inline-flex; align-items: center; gap: 8px; background: #2f8f5b; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px; border: 0; font-size: 15px; cursor: pointer; }
+  .enviar[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  .ca-boton { bottom: calc(96px + env(safe-area-inset-bottom)) !important; } /* «Instalar» encima de la barra del total */
+  .nota { font-size: 13px; color: var(--tenue); margin: 0; }
+</style>
+</head><body>
+<main class="hoja">
+  <a class="marca" href="../"><img src="../kalarca.svg" alt=""><span>kalarca</span></a>
+  <header><small class="eti">PAQUETES</small><h1>Arma tu paquete</h1>
+    <p class="gancho">Elige lo que tu negocio necesita. Con dos o más servicios te regalamos WhatsApp Business y Google Maps.</p>
+    <div class="datos"><span>Toda Colombia</span><span>A distancia</span><span>Pagas el 50 % al empezar</span></div></header>
+
+  <section><h2>1 · Elige tus servicios</h2><div class="lista" id="lista"></div></section>
+
+  <section><h2>2 · Tus regalos</h2>
+    <div class="regalos" id="regalos">
+      <p class="estado" id="r-estado">Elige dos servicios para desbloquearlos.</p>
+      <ul><li><b>WhatsApp Business bien montado</b><span>Catálogo con fotos y precios, bienvenida y respuestas rápidas.</span></li>
+        <li><b>Tu negocio en Google Maps</b><span>Perfil con fotos, horario, ubicación y botón de WhatsApp.</span></li></ul>
+    </div></section>
+
+  <p class="nota">Son precios de partida («desde»): el valor final depende de lo que lleve tu negocio y te lo confirmamos por WhatsApp antes de empezar. El mantenimiento mensual del bot, el asistente y la página se paga aparte.</p>
+  <footer>Kalarca · Agencia publicitaria</footer>
+</main>
+
+<div class="barra" role="region" aria-label="Total del paquete">
+  <div class="barra-in">
+    <div class="tot" aria-live="polite"><small id="t-cuantos">TU PAQUETE</small><b id="t-total">$0</b> <span id="t-mes"></span></div>
+    <a class="enviar" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar por WhatsApp →</a>
+  </div>
+</div>
+
+<script>
+// Precios «desde»: deben coincidir con las páginas de servicio y con conocimiento.md del asistente.
+const SERVICIOS = [
+  { id: 'enlaces', nombre: 'Página de enlaces con QR', url: '../servicios/pagina-enlaces/', txt: 'Un solo link con tu WhatsApp, redes, ubicación y precios, con su código QR.',
+    ops: [{ n: 'Básica', v: 95000, wa: 'Página de enlaces con QR (básica)' }, { n: 'Completa', v: 150000, wa: 'Página de enlaces completa' }] },
+  { id: 'menu', nombre: 'Menú o catálogo QR', url: '../servicios/menu-qr/', txt: 'Tus productos con fotos y precios; el carrito manda el pedido con el total a tu WhatsApp.',
+    ops: [{ n: 'Básico', v: 150000, wa: 'Menú o catálogo QR (básico)' }, { n: 'Completo', v: 250000, wa: 'Menú QR completo' }] },
+  { id: 'web', nombre: 'Página para tu negocio', url: '../servicios/pagina-negocio/', txt: 'Que te encuentren en Google y te escriban.',
+    ops: [{ n: 'Sí la quiero', v: 330000, mes: 45000, wa: 'Página para tu negocio' }] },
+  { id: 'robot', nombre: 'Bot o asistente de WhatsApp', url: '../servicios/bot-whatsapp/', txt: 'Responde al instante a cualquier hora. El asistente con IA entiende lo que escriben y responde como tú.',
+    ops: [{ n: 'Bot', v: 350000, mes: 95000, wa: 'Bot de WhatsApp' }, { n: 'Asistente con IA', v: 425000, mes: 145000, wa: 'Asistente con IA' }] },
+];
+const pesos = (n) => '$' + n.toLocaleString('es-CO');
+const elegido = {};
+const lista = document.getElementById('lista');
+for (const s of SERVICIOS) {
+  const el = document.createElement('article');
+  el.className = 'srv';
+  el.innerHTML = `<div class="srv-t"><b>${s.nombre}</b><a href="${s.url}">ver ejemplo →</a></div><p>${s.txt}</p><div class="ops"></div>`;
+  const ops = el.querySelector('.ops');
+  s.ops.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'op'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `${o.n}<small>desde ${pesos(o.v)}${o.mes ? ` + ${pesos(o.mes)}/mes` : ''}</small>`;
+    b.onclick = () => {
+      elegido[s.id] = elegido[s.id] === i ? undefined : i;   // tocar otra vez lo quita
+      ops.querySelectorAll('.op').forEach((x, j) => x.setAttribute('aria-pressed', String(elegido[s.id] === j)));
+      el.classList.toggle('on', elegido[s.id] !== undefined);
+      pintar();
+    };
+    ops.appendChild(b);
+  });
+  lista.appendChild(el);
+}
+function pintar() {
+  const sel = SERVICIOS.filter((s) => elegido[s.id] !== undefined).map((s) => s.ops[elegido[s.id]]);
+  const total = sel.reduce((a, o) => a + o.v, 0), mes = sel.reduce((a, o) => a + (o.mes || 0), 0);
+  const regalo = sel.length >= 2;
+  document.getElementById('regalos').classList.toggle('ok', regalo);
+  document.getElementById('r-estado').textContent = regalo ? '¡Desbloqueados! Van de regalo en tu paquete 🎉'
+    : sel.length === 1 ? 'Agrega un servicio más y son tuyos.' : 'Elige dos servicios para desbloquearlos.';
+  document.getElementById('t-cuantos').textContent = sel.length ? `${sel.length} SERVICIO${sel.length > 1 ? 'S' : ''}${regalo ? ' + 2 REGALOS' : ''} · DESDE` : 'TU PAQUETE';
+  document.getElementById('t-total').textContent = pesos(total);
+  document.getElementById('t-mes').textContent = mes ? `+ ${pesos(mes)}/mes` : '';
+  const btn = document.getElementById('enviar');
+  btn.setAttribute('aria-disabled', String(!sel.length));
+  const texto = `Hola, vi su página y quiero armar un paquete: ${sel.map((o) => o.wa).join(' + ')}.` +
+    (regalo ? ' Regalo: WhatsApp Business + Google Maps.' : '') + ` Total desde ${pesos(total)}${mes ? ` + ${pesos(mes)}/mes` : ''}.`;
+  btn.href = sel.length ? 'https://wa.me/573006975454?text=' + encodeURIComponent(texto) : '#';
+}
+pintar();
+</script>
+</body></html>

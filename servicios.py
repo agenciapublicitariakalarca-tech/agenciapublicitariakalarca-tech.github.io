@@ -124,12 +124,12 @@ def regalo_html():
 <p>Lleva <b>dos o más servicios</b> (menú QR, páginas, bot o asistente) y te <b>regalamos</b>:</p>
 <ul><li><b>WhatsApp Business bien montado</b><span>Catálogo con fotos y precios, bienvenida y respuestas rápidas.</span></li>
 <li><b>Tu negocio en Google Maps</b><span>Perfil con fotos, horario, ubicación y botón de WhatsApp.</span></li></ul>
-<a class="regalo-btn" href="{PAQUETE_WA}" target="_blank" rel="noopener">Quiero armar mi paquete</a></section>'''
+<a class="regalo-btn" href="../../paquetes/">Armar mi paquete →</a></section>'''
 
 def redireccion(slug):
     return '''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<link rel="canonical" href="https://kalarca.com/"><meta http-equiv="refresh" content="0; url=/#paquetes">
-<title>Kalarca · Arma tu paquete</title></head><body><p>Este servicio ahora va de regalo en los paquetes. <a href="/#paquetes">Ver los paquetes</a>.</p></body></html>
+<link rel="canonical" href="https://kalarca.com/"><meta http-equiv="refresh" content="0; url=/paquetes/">
+<title>Kalarca · Arma tu paquete</title></head><body><p>Este servicio ahora va de regalo en los paquetes. <a href="/paquetes/">Armar mi paquete</a>.</p></body></html>
 '''
 
 VISUALES = {
@@ -333,7 +333,7 @@ def sitemap_y_robots():
     import datetime
     hoy = datetime.date.today().isoformat()
     urls = [(SITIO + "/", "1.0")] + [(f"{SITIO}/servicios/{x['slug']}/", "0.8") for x in SERVICIOS] + [
-        (SITIO + "/marcas-aliadas/chaparral-travel/", "0.6"), (SITIO + "/marcas-aliadas/proex-carnicos/", "0.6"), (SITIO + "/privacidad/", "0.2")]
+        (SITIO + "/paquetes/", "0.9"), (SITIO + "/marcas-aliadas/chaparral-travel/", "0.6"), (SITIO + "/marcas-aliadas/proex-carnicos/", "0.6"), (SITIO + "/privacidad/", "0.2")]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n"
     open(os.path.join(BASE, "sitemap.xml"), "w").write(xml)
