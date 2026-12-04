@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arma tu paquete · Kalarca</title>
-<meta name="description" content="Elige los servicios que necesita tu negocio (menú QR, páginas, tienda, bot, asistente, logo, redes o publicidad) y mira el total al instante.">
+<meta name="description" content="Elige los servicios que necesita tu negocio (menú QR, páginas, tienda, bot, asistente, redes o publicidad) y mira el total al instante.">
 <link rel="canonical" href="https://kalarca.com/paquetes/">
 <meta property="og:title" content="Arma tu paquete · Kalarca">
 <meta property="og:description" content="Elige tus servicios y mira el total al instante.">
@@ -61,7 +61,7 @@
 
   <section><h2>1 · Elige tus servicios</h2><div class="lista" id="lista"></div></section>
 
-  <section><h2>2 · Suma extras <small style="letter-spacing:0;text-transform:none">(opcional)</small></h2><div class="lista" id="extras"></div></section>
+  <section id="extras"><h2>2 · Añádele a tu paquete <small style="letter-spacing:0;text-transform:none">(opcional · sirve con cualquier servicio)</small></h2><div class="lista" id="extras-l"></div></section>
 
   <section id="incluido" hidden><h2>Tu paquete también incluye</h2>
     <div class="regalos ok">
@@ -93,13 +93,13 @@ const SERVICIOS = [
     ops: [{ n: 'Bot', v: 350000, mes: 95000, wa: 'Bot de WhatsApp' }, { n: 'Asistente con IA', v: 425000, mes: 145000, wa: 'Asistente con IA' }] },
   { id: 'tienda', nombre: 'Tienda en línea', url: '../servicios/tienda-online/', txt: 'Carrito, pagos con tarjeta, PSE o Nequi y envíos. La plataforma (desde $33.900/mes) la pagas tú.',
     ops: [{ n: 'Sí la quiero', v: 450000, wa: 'Tienda en línea' }] },
-  { id: 'logo', nombre: 'Logo para tu negocio', url: '../servicios/logo/', txt: 'Dos propuestas, una ronda de cambios y archivos para imprimir y para redes.',
-    ops: [{ n: 'Sí lo quiero', v: 100000, wa: 'Logo para tu negocio' }] },
   { id: 'redes', nombre: 'Manejo de redes sociales', url: '../servicios/redes-sociales/', txt: '8 publicaciones al mes (4 reels y 4 imágenes) con textos y tu marca.',
     ops: [{ n: 'Sí lo quiero', v: 0, mes: 350000, wa: 'Manejo de redes sociales' }] },
   { id: 'publi', nombre: 'Publicidad en Facebook e Instagram', url: '../servicios/publicidad-redes/', txt: 'Anuncios que llevan a la gente de tu ciudad a tu WhatsApp. Lo que inviertes en anuncios va aparte.',
     ops: [{ n: 'Sí la quiero', v: 0, mes: 180000, wa: 'Publicidad en Facebook e Instagram' }] },
   // Extras: suman al total pero no cuentan como servicio principal (no agregan WhatsApp Business ni Maps).
+  { id: 'logo', extra: true, nombre: 'Logo para tu negocio', url: '../servicios/logo/', txt: 'Dos propuestas, una ronda de cambios y archivos para imprimir y para redes.',
+    ops: [{ n: 'Sí lo quiero', v: 100000, wa: 'Logo para tu negocio' }] },
   { id: 'resenas', extra: true, nombre: 'Placa de reseñas para Google', url: '../servicios/resenas-google/', txt: 'La tocan con el celular o escanean el QR y te dejan su reseña. Envío aparte.',
     ops: [{ n: '1 placa', v: 45000, wa: 'Placa de reseñas para Google (1)' }, { n: '2 placas', v: 80000, wa: 'Placa de reseñas para Google (2)' }] },
   { id: 'stickers', extra: true, nombre: 'Stickers y vinilos', url: '../servicios/stickers-vinilos/', txt: 'QR para las mesas o vinilo para la vitrina con tu marca. Envío aparte.',
@@ -111,7 +111,7 @@ const SERVICIOS = [
 ];
 const pesos = (n) => '$' + n.toLocaleString('es-CO');
 const elegido = {};
-const lista = document.getElementById('lista'), extras = document.getElementById('extras');
+const lista = document.getElementById('lista'), extras = document.getElementById('extras-l');
 for (const s of SERVICIOS) {
   const el = document.createElement('article');
   el.className = 'srv';
